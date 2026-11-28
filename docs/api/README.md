@@ -48,10 +48,13 @@
 {
   "username": "analyst",
   "role": "ANALYST",
-  "token": "token-temporal-o-basic-auth",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "type": "Bearer",
   "authenticated": true
 }
 ```
+* **Uso en peticiones protegidas:** Enviar cabecera `Authorization: Bearer <token>`.
+* **Endpoint de sesión actual (`GET /api/auth/me`):** Requiere token válido; devuelve `username`, `role` y `authenticated`.
 
 ---
 

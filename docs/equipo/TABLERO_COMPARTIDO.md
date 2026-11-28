@@ -13,7 +13,7 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T01. Alcance, tecnologías y contrato inicial | Alex | Adri | Pablo | Leer el enunciado juntos | Entregada y revisada |
 | T02. Proyectos y arranque | Adri | Pablo | Alex | T01 | Entregada por Adri (en revisión) |
 | T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada |
-| T04. Login y permisos | Alex | Pablo | Adri | T03 | Pendiente |
+| T04. Login y permisos | Alex | Pablo | Adri | T03 | Entregada por Alex (en revisión) |
 | T05. API de activos | Adri | Alex | Pablo | T03-T04 | Pendiente |
 | T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Pendiente |
 | T07. Validación CVSS | Alex | Adri | Pablo | T06 | Pendiente |
@@ -144,4 +144,25 @@ Antes de entregar: ensayo con intercambio de presentadores y preguntas individua
 * **Demostración (pendiente de Adri):** Adri crea la base siguiendo `database/README.md` y señala dónde se guarda cada dato de VFU-0001 (tabla en `ER_diagrama.md`).
 * **Tiempo real:** Pablo: 90 min (diseño DDL, seed data, queries y pruebas) | Alex: 25 min (revisión de integridad relacional, compatibilidad JPA/API y validación de tests).
 * **Estado y siguiente paso:** Revisada por Alex (pendiente de demostración de Adri). Siguiente paso: Adri ejecuta la demostración en T03 y Alex ya puede avanzar en paralelo con T04 (Login y permisos con Spring Security).
+
+---
+
+### Ficha T04: Login y permisos de los tres perfiles
+* **Identificador y objetivo:** Implementar autenticación mediante `POST /api/auth/login` con Spring Security, BCrypt, token JWT Bearer y control de acceso por roles (`ADMIN`, `ANALYST`, `VIEWER`).
+* **Lleva / Revisa / Demuestra:** Alex / Pablo / Adri.
+* **Dependencias:** T03 entregada y revisada; backend de T02 arrancando.
+* **Pasos realizados:**
+  1. Dependencias de Spring Security y H2 (solo test) en `backend/pom.xml`.
+  2. Entidades `Role` y `User` + repositorios JPA alineados con `database/schema.sql`.
+  3. `TokenService` (JWT HS256), `JwtAuthFilter`, `AppUserDetailsService` y `SecurityConfig` con RBAC.
+  4. `AuthController` (`POST /api/auth/login`, `GET /api/auth/me`) y `GlobalExceptionHandler` (JSON para 400/401/403).
+  5. Batería de pruebas `AuthSecurityTests` (10 pruebas en total pasando con `./mvnw.cmd test`).
+* **Comprobación normal y de error:**
+  - Normal: login válido con `admin`, `analyst` y `viewer` usando los hashes de `seed_data.sql`; lectura permitida en `GET /api/auth/me`.
+  - Error: contraseña incorrecta (401), usuario inactivo (401), campos vacíos (400), petición sin token o token manipulado (401), escritura con `VIEWER` (403) y escritura de proveedores con `ANALYST` (403).
+* **Aportación de revisión (pendiente de Pablo):** Pablo prueba una petición de escritura con `VIEWER` y verifica el rechazo `403`.
+* **Evidencia:** `docs/equipo/FICHA_T04_Alex.md`, `AuthSecurityTests.java` y `./mvnw.cmd test` (10/10 OK).
+* **Demostración (pendiente de Adri):** Adri arranca el backend y explica el flujo de login y la diferencia entre 401 y 403.
+* **Tiempo real:** Alex: 60 min.
+* **Estado y siguiente paso:** Entregada por Alex (pendiente de revisión de Pablo). Adri ya puede conectar T05 (API de activos) sobre esta seguridad.
 

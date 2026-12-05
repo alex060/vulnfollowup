@@ -42,6 +42,9 @@ Todavía no hay comprobaciones registradas. Añadid filas cuando se realicen.
 
 | Fecha | Persona y tema | Nivel demostrado | Compañero que comprobó | Evidencia o duda pendiente |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 | Adri — Tablas y relación N:M (T03) | Ejecuto | Comprobado en local | Ejecutados `schema.sql`, `seed_data.sql` y `tests.sql` en PostgreSQL local (31 pruebas OK). |
+| 2026-12-05 | Adri — Login, hash y permisos (T04) | Entiendo | Comprobado en local | Backend arrancado contra PostgreSQL real y tests de seguridad ejecutados (10/10 OK). |
+| 2026-12-05 | Adri — API de activos (T05) | Ejecuto | Pendiente de Alex | Creado CRUD `/api/assets` y probados 3 tests en `AssetControllerTests.java` (3/3 OK). |
 
 ## Ensayo individual final
 

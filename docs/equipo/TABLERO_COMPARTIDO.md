@@ -14,7 +14,7 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T02. Proyectos y arranque | Adri | Pablo | Alex | T01 | Entregada por Adri (en revisión) |
 | T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada |
 | T04. Login y permisos | Alex | Pablo | Adri | T03 | Entregada por Alex (en revisión) |
-| T05. API de activos | Adri | Alex | Pablo | T03-T04 | Pendiente |
+| T05. API de activos | Adri | Alex | Pablo | T03-T04 | Entregada por Adri (en revisión) |
 | T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Pendiente |
 | T07. Validación CVSS | Alex | Adri | Pablo | T06 | Pendiente |
 | T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Pendiente |
@@ -166,3 +166,26 @@ Antes de entregar: ensayo con intercambio de presentadores y preguntas individua
 * **Tiempo real:** Alex: 60 min.
 * **Estado y siguiente paso:** Entregada por Alex (pendiente de revisión de Pablo). Adri ya puede conectar T05 (API de activos) sobre esta seguridad.
 
+
+
+---
+
+### Ficha T05: API de alta, consulta y edición de activos
+* **Identificador y objetivo:** Crear los endpoints de la API para poder listar, crear, editar y desactivar activos (`/api/assets`), conectando el backend con PostgreSQL y respetando los permisos de cada rol.
+* **Lleva / Revisa / Demuestra:** Adri / Alex / Pablo.
+* **Dependencias:** T03 revisada y T04 entregada.
+* **Pasos realizados:**
+  1. Entidades JPA `Provider` y `Asset` mapeadas a `providers` y `assets`.
+  2. DTOs `AssetCreateRequest`, `AssetUpdateRequest` y `AssetResponse` para traducir el JSON del contrato y validar entradas.
+  3. Repositorios `AssetRepository` y `ProviderRepository`.
+  4. `AssetService` con validación de tipos/entornos, control de duplicados (`409 Conflict`), búsqueda de proveedor (`404`) y desactivación (`INACTIVO`).
+  5. `AssetController` (`GET /api/assets`, `POST /api/assets`, `PATCH /api/assets/{id}`) y manejo de `ResponseStatusException` en `GlobalExceptionHandler`.
+  6. 3 pruebas automáticas en `AssetControllerTests.java` (3/3 OK).
+* **Comprobación normal y de error:**
+  - Normal: `ANALYST` crea activo con proveedor (`201`), lista (`200`) y desactiva (`200`).
+  - Error: activo duplicado devuelve `409 Conflict`; `VIEWER` intentando crear devuelve `403 Forbidden`.
+* **Aportación de revisión (pendiente de Alex):** Revisión de código y pruebas de `AssetController`.
+* **Evidencia:** `docs/equipo/FICHA_T05_Adri.md`, `AssetControllerTests.java` (3/3 OK).
+* **Demostración (pendiente de Pablo):** Pablo ejecuta y prueba el flujo de activos.
+* **Tiempo real:** Adri: 60 min.
+* **Estado y siguiente paso:** Entregada por Adri (pendiente de revisión de Alex).

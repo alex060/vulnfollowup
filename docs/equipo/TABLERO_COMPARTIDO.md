@@ -15,7 +15,7 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada |
 | T04. Login y permisos | Alex | Pablo | Adri | T03 | Entregada por Alex (en revisión) |
 | T05. API de activos | Adri | Alex | Pablo | T03-T04 | Entregada por Adri (en revisión) |
-| T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Pendiente |
+| T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Entregada por Pablo (en revisión) |
 | T07. Validación CVSS | Alex | Adri | Pablo | T06 | Pendiente |
 | T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Pendiente |
 | T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Pendiente |

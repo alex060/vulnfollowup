@@ -180,12 +180,12 @@ class AuthSecurityTests {
                         .content("{}"))
                 .andExpect(status().isForbidden());
 
-        // ANALYST supera el filtro de seguridad en /api/assets (404 porque T05 aun no implementa el controlador)
+        // ANALYST supera el filtro de seguridad en /api/assets (400 porque el cuerpo vacio no valida; ya existe el controlador de T05)
         mockMvc.perform(post("/api/assets")
                         .header("Authorization", "Bearer " + analystToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isBadRequest());
 
         // ADMIN supera el filtro de seguridad en /api/providers (404 porque T12 aun no implementa el controlador)
         mockMvc.perform(post("/api/providers")

@@ -62,6 +62,7 @@ public class CvssAssessment {
     public void setSeverity(String severity) { this.severity = severity; }
 
     public Instant getAssessedAt() { return assessedAt; }
+    public void setAssessedAt(Instant assessedAt) { this.assessedAt = assessedAt; }
 
     public User getAssessedBy() { return assessedBy; }
     public void setAssessedBy(User assessedBy) { this.assessedBy = assessedBy; }

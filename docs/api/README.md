@@ -152,6 +152,21 @@
 * **Respuesta (`200 OK`):** Devuelve el objeto actualizado con `version: 1`.
 * **Respuesta (`409 Conflict`):** Si `versionActual` no coincide con la versión en base de datos.
 
+#### `POST /api/vulnerabilities/{id}/assessment`
+* **Acceso:** `ADMIN`, `ANALYST`.
+* **Propósito:** Registrar o actualizar la valoración CVSS 3.1 Base validando correspondencia exacta entre versión, vector, score y severidad.
+* **Request Body:**
+```json
+{
+  "cvssVersion": "3.1",
+  "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+  "score": 6.5,
+  "severidad": "MEDIA"
+}
+```
+* **Respuesta (`200 OK`):** Devuelve la vulnerabilidad actualizada con los campos CVSS validados (`severidad` se calcula automáticamente en backend si se omite).
+* **Respuesta (`400 Bad Request`):** Si la versión no es `3.1`, falta alguna métrica, el score no corresponde al vector o la severidad es incompatible.
+
 ---
 
 ### 2.5. Gestión de Proveedores TIC (`/api/providers`)

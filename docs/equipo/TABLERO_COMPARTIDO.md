@@ -14,9 +14,9 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T02. Proyectos y arranque | Adri | Pablo | Alex | T01 | Entregada por Adri (en revisión) |
 | T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada |
 | T04. Login y permisos | Alex | Pablo | Adri | T03 | Entregada por Alex (en revisión) |
-| T05. API de activos | Adri | Alex | Pablo | T03-T04 | Entregada por Adri (en revisión) |
+| T05. API de activos | Adri | Alex | Pablo | T03-T04 | Revisada |
 | T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Entregada por Pablo (en revisión) |
-| T07. Validación CVSS | Alex | Adri | Pablo | T06 | Pendiente |
+| T07. Validación CVSS | Alex | Adri | Pablo | T06 | Entregada por Alex (en revisión) |
 | T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Pendiente |
 | T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Pendiente |
 | T10. Concurrencia y protección | Alex | Pablo | Adri | T09 | Pendiente |
@@ -184,8 +184,28 @@ Antes de entregar: ensayo con intercambio de presentadores y preguntas individua
 * **Comprobación normal y de error:**
   - Normal: `ANALYST` crea activo con proveedor (`201`), lista (`200`) y desactiva (`200`).
   - Error: activo duplicado devuelve `409 Conflict`; `VIEWER` intentando crear devuelve `403 Forbidden`.
-* **Aportación de revisión (pendiente de Alex):** Revisión de código y pruebas de `AssetController`.
-* **Evidencia:** `docs/equipo/FICHA_T05_Adri.md`, `AssetControllerTests.java` (3/3 OK).
+* **Aportación de revisión (Alex):** Revisados `AssetController`, `AssetService`, `Asset`, `Provider` y DTOs; verificados tests (`3/3`) y añadidas pruebas en `AssetControllerTests.java` para `providerId` inexistente (`404`), tipo inválido (`400`), `PATCH` con `VIEWER` (`403`) y activo inexistente (`404`) -> `4/4 OK`.
+* **Evidencia:** `docs/equipo/FICHA_T05_Adri.md`, `AssetControllerTests.java` (4/4 OK).
 * **Demostración (pendiente de Pablo):** Pablo ejecuta y prueba el flujo de activos.
-* **Tiempo real:** Adri: 60 min.
-* **Estado y siguiente paso:** Entregada por Adri (pendiente de revisión de Alex).
+* **Tiempo real:** Adri: 60 min | Alex: 20 min.
+* **Estado y siguiente paso:** Revisada por Alex (pendiente de demostración de Pablo).
+
+---
+
+### Ficha T07: Validación CVSS y clasificación de severidad
+* **Identificador y objetivo:** Validación estricta CVSS 3.1 Base verificando correspondencia vector-score-severidad con `us.springett:cvss-calculator` y endpoint `POST /api/vulnerabilities/{id}/assessment`.
+* **Lleva / Revisa / Demuestra:** Alex / Adri / Pablo.
+* **Dependencias:** T01 (CVSS 3.1 Base) y T06 entregada.
+* **Pasos realizados:**
+  1. Añadida librería `us.springett:cvss-calculator:1.5.1` en `backend/pom.xml`.
+  2. Creado `CvssValidatorService` e integrado en `VulnerabilityService` (reemplazando la validación provisional de T06).
+  3. Creado `CvssAssessmentRequest` y `POST /api/vulnerabilities/{id}/assessment` en `VulnerabilityController`.
+  4. Actualizadas fronteras reales en `VulnerabilityControllerTests.java` y creado `CvssValidatorTests.java`.
+* **Comprobación normal y de error:**
+  - Normal: los 8 vectores de `seed_data.sql` y las fronteras reales `3.9/4.0`, `6.9/7.0`, `8.9/9.0` coinciden con FIRST.
+  - Error: versión `4.0`, vector `4.0`, métricas ausentes/repetidas, score negativo o `>10`, desajuste vector-score y severidad incoherente devuelven `400`; `VIEWER` en `/assessment` recibe `403`.
+* **Aportación de revisión (pendiente de Adri):** Adri prueba versión `4.0` con vector `3.1`, score `>10` y métrica ausente.
+* **Evidencia:** `docs/equipo/FICHA_T07_Alex.md`, `CvssValidatorTests.java` y `./mvnw.cmd test` (`25/25 OK`).
+* **Demostración (pendiente de Pablo):** Pablo explica vector, cálculo de severidad y casos rechazados.
+* **Tiempo real:** Alex: 55 min.
+* **Estado y siguiente paso:** Entregada por Alex (pendiente de revisión de Adri). Adri ya puede reutilizar `CvssValidatorService` en T08.

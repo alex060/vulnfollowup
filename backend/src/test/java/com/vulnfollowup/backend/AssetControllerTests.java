@@ -64,7 +64,7 @@ class AssetControllerTests {
                 .andExpect(status().isOk())
                 .andReturn();
         JsonNode node = objectMapper.readTree(res.getResponse().getContentAsString());
-        return node.get("token").asText();
+        return node.get("token").asString();
     }
 
     @Test
@@ -144,5 +144,37 @@ class AssetControllerTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"nombre\":\"X\",\"tipo\":\"RED\",\"responsable\":\"Eq\",\"entorno\":\"PRODUCCION\"}"))
                 .andExpect(status().isForbidden());
+
+        mockMvc.perform(patch("/api/assets/1")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"estado\":\"INACTIVO\"}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void proveedorInexistenteYTipoInvalidoSeRechazan() throws Exception {
+        String token = login("analyst", "Analyst123!");
+
+        // Revision T05 (Alex): proveedor que no existe -> 404
+        mockMvc.perform(post("/api/assets")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nombre\":\"Servidor X\",\"tipo\":\"INFRAESTRUCTURA\",\"responsable\":\"Eq\",\"entorno\":\"PRODUCCION\",\"providerId\":99999}"))
+                .andExpect(status().isNotFound());
+
+        // Tipo de activo no permitido -> 400
+        mockMvc.perform(post("/api/assets")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nombre\":\"Servidor Y\",\"tipo\":\"INVENTADO\",\"responsable\":\"Eq\",\"entorno\":\"PRODUCCION\"}"))
+                .andExpect(status().isBadRequest());
+
+        // Edicion sobre activo inexistente -> 404
+        mockMvc.perform(patch("/api/assets/99999")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"estado\":\"INACTIVO\"}"))
+                .andExpect(status().isNotFound());
     }
 }

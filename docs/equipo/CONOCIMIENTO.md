@@ -45,6 +45,9 @@ Todavía no hay comprobaciones registradas. Añadid filas cuando se realicen.
 | 2026-12-05 | Adri — Tablas y relación N:M (T03) | Ejecuto | Comprobado en local | Ejecutados `schema.sql`, `seed_data.sql` y `tests.sql` en PostgreSQL local (31 pruebas OK). |
 | 2026-12-05 | Adri — Login, hash y permisos (T04) | Entiendo | Comprobado en local | Backend arrancado contra PostgreSQL real y tests de seguridad ejecutados (10/10 OK). |
 | 2026-12-05 | Adri — API de activos (T05) | Ejecuto | Pendiente de Alex | Creado CRUD `/api/assets` y probados 3 tests en `AssetControllerTests.java` (3/3 OK). |
+| 2026-12-09 | Adri — API de vulnerabilidades (T06) | Entiendo | Revisado en local | Revisada T06 de Pablo y ejecutados sus 7 tests en `VulnerabilityControllerTests` (7/7 OK). |
+| 2026-12-09 | Adri — CVSS, vector y severidad (T07) | Entiendo | Revisado en local | Revisada T07 de Alex y ejecutados sus 4 tests en `CvssValidatorTests` (4/4 OK). |
+| 2026-12-09 | Adri — Importación, validación y rollback (T08) | Ejecuto | Pendiente de Pablo | Creado `POST /api/imports/vulnerabilities`, JSONs en `data/` y 3 tests en `ImportControllerTests` (3/3 OK). |
 | 2026-12-09 | Alex — API de activos (T05) | Ejecuto | Revisión de código y tests | Verificado flujo completo en `AssetController`/`AssetService` y ampliado `AssetControllerTests.java` con casos 400/403/404 (4/4 OK). |
 
 ## Ensayo individual final

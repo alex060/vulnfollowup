@@ -1,0 +1,4 @@
+[
+  { "id": "VFU-0201", "titulo": "Registro valido 1", "descripcion": "Ok.", "cvssVersion": "3.1", "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 9.8, "severidad": "CRITICA", "assetIds": [1] },
+  { "id": "VFU-0202", "titulo": "Registro con error CVSS", "descripcion": "Score 9.8 pero severidad BAJA (incoherente).", "cvssVersion": "3.1", "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 9.8, "severidad": "BAJA", "assetIds": [1] }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "HostingSur",
+    "servicio": "Hosting Cloud e Infraestructura",
+    "criticidad": "ALTA",
+    "contratoReferencia": "CONT-2026-091",
+    "contacto": "soporte@hostingsur.ejemplo.es",
+    "ultimaRevision": "2026-10-15"
+  },
+  {
+    "id": 2,
+    "nombre": "PagoSeguro",
+    "servicio": "Pasarela de pagos",
+    "criticidad": "ALTA",
+    "contratoReferencia": "CONT-2025-044",
+    "contacto": "contacto@pagoseguro.ejemplo.es",
+    "ultimaRevision": "2025-09-01"
+  },
+  {
+    "id": 3,
+    "nombre": "CorreoNube",
+    "servicio": "Correo corporativo SaaS",
+    "criticidad": "MEDIA",
+    "contratoReferencia": "CONT-2026-017",
+    "contacto": "ayuda@correonube.ejemplo.es",
+    "ultimaRevision": "2026-06-20"
+  },
+  {
+    "id": 4,
+    "nombre": "SoporteLocal",
+    "servicio": "Mantenimiento de puestos",
+    "criticidad": "BAJA",
+    "contratoReferencia": "CONT-2026-120",
+    "contacto": "tecnico@soportelocal.ejemplo.es",
+    "ultimaRevision": "2026-09-10"
+  }
+]

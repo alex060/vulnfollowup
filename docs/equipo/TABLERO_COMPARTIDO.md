@@ -15,9 +15,9 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada |
 | T04. Login y permisos | Alex | Pablo | Adri | T03 | Entregada por Alex (en revisión) |
 | T05. API de activos | Adri | Alex | Pablo | T03-T04 | Revisada |
-| T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Entregada por Pablo (en revisión) |
-| T07. Validación CVSS | Alex | Adri | Pablo | T06 | Entregada por Alex (en revisión) |
-| T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Pendiente |
+| T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Revisada por Adri |
+| T07. Validación CVSS | Alex | Adri | Pablo | T06 | Revisada por Adri |
+| T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Entregada por Adri (en revisión) |
 | T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Pendiente |
 | T10. Concurrencia y protección | Alex | Pablo | Adri | T09 | Pendiente |
 | T11. Tarea y proceso de informe | Adri | Alex | Pablo | Consulta de pendientes y permisos | Pendiente |
@@ -209,3 +209,16 @@ Antes de entregar: ensayo con intercambio de presentadores y preguntas individua
 * **Demostración (pendiente de Pablo):** Pablo explica vector, cálculo de severidad y casos rechazados.
 * **Tiempo real:** Alex: 55 min.
 * **Estado y siguiente paso:** Entregada por Alex (pendiente de revisión de Adri). Adri ya puede reutilizar `CvssValidatorService` en T08.
+
+
+---
+
+### Ficha T08: Importación JSON, errores y rollback
+* **Identificador y objetivo:** Importar lotes JSON de 20+ vulnerabilidades (`POST /api/imports/vulnerabilities`) con validación previa y rollback completo si falla algún registro.
+* **Lleva / Revisa / Demuestra:** Adri / Pablo / Alex.
+* **Dependencias:** T03, T06 y T07 revisada.
+* **Pasos realizados:**
+  1. JSONs de prueba en `data/` (`providers.json`, `assets.json`, `vulnerabilities_seed.json` con 20 registros y `vulnerabilities_invalid.json`).
+  2. `ImportResultResponse.java`, `ImportService.java` (`@Transactional`) e `ImportController.java`.
+  3. 3 pruebas automáticas en `ImportControllerTests.java` (28/28 tests pasando en total).
+* **Estado y siguiente paso:** Entregada por Adri (pendiente de revisión de Pablo).

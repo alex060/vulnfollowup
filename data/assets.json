@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nombre": "API de pagos", "tipo": "SERVICIO_WEB", "responsable": "Equipo Pasarela", "entorno": "PRODUCCION", "estado": "ACTIVO", "providerId": 1 },
+  { "id": 2, "nombre": "Servidor de Base de Datos Principal", "tipo": "INFRAESTRUCTURA", "responsable": "Equipo DBA", "entorno": "PRODUCCION", "estado": "ACTIVO", "providerId": 1 },
+  { "id": 3, "nombre": "Pasarela de cobros", "tipo": "SERVICIO_WEB", "responsable": "Equipo Pasarela", "entorno": "PRODUCCION", "estado": "ACTIVO", "providerId": 2 },
+  { "id": 4, "nombre": "Portal de clientes", "tipo": "APLICACION", "responsable": "Equipo Web", "entorno": "PRODUCCION", "estado": "ACTIVO", "providerId": 1 },
+  { "id": 5, "nombre": "Correo corporativo", "tipo": "APLICACION", "responsable": "Equipo Sistemas", "entorno": "PRODUCCION", "estado": "ACTIVO", "providerId": 3 },
+  { "id": 6, "nombre": "Portatil de administracion", "tipo": "ESTACION_TRABAJO", "responsable": "Equipo Sistemas", "entorno": "PRODUCCION", "estado": "ACTIVO", "providerId": null }
+]

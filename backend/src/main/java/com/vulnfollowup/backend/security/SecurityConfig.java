@@ -54,10 +54,10 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/health", "/api/auth/login", "/error").permitAll()
+                .requestMatchers("/api/reports/**", "/api/jobs/**").hasRole("ADMIN")
                 // Lecturas permitidas para los tres perfiles autenticados
                 .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("ADMIN", "ANALYST", "VIEWER")
-                // Proveedores e informes externos reservados a ADMIN
-                .requestMatchers("/api/providers/**", "/api/reports/**").hasRole("ADMIN")
+                .requestMatchers("/api/providers/**").hasRole("ADMIN")
                 // Alta y edicion de activos, vulnerabilidades e importaciones para ADMIN y ANALYST
                 .requestMatchers("/api/assets/**", "/api/vulnerabilities/**", "/api/imports/**")
                     .hasAnyRole("ADMIN", "ANALYST")

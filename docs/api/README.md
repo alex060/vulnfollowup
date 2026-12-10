@@ -238,3 +238,15 @@
   }
 }
 ```
+
+## T11. Informes CSV de vulnerabilidades pendientes
+
+Las tres operaciones requieren JWT con rol `ADMIN`. Cada administrador consulta y descarga sus propios informes.
+
+| Método y ruta | Respuesta |
+| --- | --- |
+| `POST /api/reports` | `202 Accepted` con el trabajo y la cabecera `Location: /api/jobs/{id}`. Sin cuerpo de entrada. |
+| `GET /api/jobs/{id}` | `200 OK` con `id`, `status`, `createdAt`, `finishedAt`, `recordsProcessed` y `message`. |
+| `GET /api/reports/{id}/download` | `200 OK` con un adjunto `pendientes-{id}.csv` en UTF-8. Devuelve `409` mientras el trabajo carezca de un resultado completado. |
+
+El estado pasa de `PENDING` a `RUNNING` y acaba en `COMPLETED` o `FAILED`. Si la cola está llena, el trabajo queda en `FAILED` con un mensaje para reintentar. Un ID desconocido o de otro usuario devuelve `404`. Una descarga cuyo archivo ya no exista también devuelve `404`.

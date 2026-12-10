@@ -52,6 +52,8 @@ Todavía no hay comprobaciones registradas. Añadid filas cuando se realicen.
 
 ## Ensayo individual final
 
+Para comprobar «Hilos, tareas y proceso externo» queda pendiente que Pablo ejecute la demo de la [ficha T11](FICHA_T11_Adri.md) y explique qué hace el hilo, qué hace el proceso Java y dónde se ve el resultado si falla.
+
 Cada uno responde por separado cinco preguntas mezcladas del apartado 19 de la guía. Al comparar, anotad dudas concretas: por ejemplo, «sé definir rollback pero no sé enseñar su prueba». Repetid esa prueba antes de marcar Defiendo.
 
 El objetivo es que los tres puedan responder preguntas sobre todo el proyecto; no memorizar el mismo texto ni programar tres copias de cada función.

@@ -20,7 +20,7 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Entregada por Adri (en revisión) |
 | T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Entregada por Pablo (en revisión) |
 | T10. Concurrencia y protección | Alex | Pablo | Adri | T09 | Pendiente |
-| T11. Tarea y proceso de informe | Adri | Alex | Pablo | Consulta de pendientes y permisos | Pendiente |
+| T11. Tarea y proceso de informe | Adri | Alex | Pablo | Consulta de pendientes y permisos | Implementada y probada en local. Pendiente de revisión y demo. |
 | T12. Proveedores, regla e informe | Pablo | Adri | Alex | Modelo T03 y API básica T04-T06 | Pendiente |
 | T13. Web: login, formularios y detalle | Alex | Adri | Pablo | Contrato T04-T09; bocetos antes | Pendiente |
 | T14. Web: filtros, dashboard y exportación | Adri | Pablo | Alex | Consultas API y T13 | Pendiente |

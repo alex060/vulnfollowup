@@ -18,7 +18,7 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Revisada por Adri |
 | T07. Validación CVSS | Alex | Adri | Pablo | T06 | Revisada por Adri |
 | T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Entregada por Adri (en revisión) |
-| T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Pendiente |
+| T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Entregada por Pablo (en revisión) |
 | T10. Concurrencia y protección | Alex | Pablo | Adri | T09 | Pendiente |
 | T11. Tarea y proceso de informe | Adri | Alex | Pablo | Consulta de pendientes y permisos | Pendiente |
 | T12. Proveedores, regla e informe | Pablo | Adri | Alex | Modelo T03 y API básica T04-T06 | Pendiente |

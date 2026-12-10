@@ -151,6 +151,18 @@
 ```
 * **Respuesta (`200 OK`):** Devuelve el objeto actualizado con `version: 1`.
 * **Respuesta (`409 Conflict`):** Si `versionActual` no coincide con la versión en base de datos.
+* **Transiciones permitidas:** `ABIERTA` a `PENDIENTE_REMEDIACION` (exige `responsable` y `fechaObjetivo`), `PENDIENTE_REMEDIACION` a `RESUELTA` (exige `evidencia`), `RESUELTA` a `CERRADA` y `RESUELTA` a `PENDIENTE_REMEDIACION` (reapertura). `CERRADA` es final.
+* **Respuesta (`400 Bad Request`):** Estado inválido, transición no permitida o falta responsable, fecha o evidencia. No se guarda nada.
+* Cada cambio válido guarda en la misma transacción el estado, un comentario con la evidencia y un evento de auditoría.
+
+#### `GET /api/vulnerabilities/{id}/comments` y `POST /api/vulnerabilities/{id}/comments`
+* **Acceso:** `GET` para `ADMIN`, `ANALYST`, `VIEWER`; `POST` para `ADMIN`, `ANALYST`.
+* **Request Body (`POST`):** `{ "texto": "Reproducido en pruebas", "evidencia": "captura-123.png" }` (`evidencia` opcional).
+* **Respuesta:** `201 Created` (`POST`) o `200 OK` (`GET`, orden cronológico) con `{ "id", "autor", "fecha", "texto", "evidencia" }`. `404` si la vulnerabilidad no existe.
+
+#### `GET /api/vulnerabilities/{id}/history`
+* **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`.
+* **Respuesta (`200 OK`):** Eventos de auditoría en orden cronológico: `{ "id", "accion": "STATUS_CHANGE", "valorAnterior", "valorNuevo", "usuario", "fecha" }`.
 
 #### `POST /api/vulnerabilities/{id}/assessment`
 * **Acceso:** `ADMIN`, `ANALYST`.

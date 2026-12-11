@@ -7,21 +7,21 @@
 
 | Componente | Tecnología / versión | Fuente |
 | --- | --- | --- |
-| JDK | Java 21 (destino de compilación; las pruebas se han ejecutado también con JDK 24.0.2) | `pom.xml` (`java.version` 21) |
+| JDK | Java 21 como destino de compilación. Alex ejecutó Maven con JDK 24.0.2. La prueba integrada por HTTPS se ejecutó con JDK 25 (25+37-LTS-3491) | `pom.xml` y registro de pruebas |
 | Maven | Maven Wrapper con Apache Maven 3.10.1 | `backend/.mvn/wrapper/maven-wrapper.properties` |
-| Spring Boot | 4.1.2 (Spring Framework 7, Hibernate 7.4.13): `starter-webmvc`, `data-jpa`, `validation`, `security` | `pom.xml` |
+| Spring Boot | 4.1.2, Hibernate 7.4.13.Final y Tomcat embebido 11.0.27. Módulos Web MVC, Data JPA, Validation y Security | `pom.xml` |
 | Seguridad | Spring Security + JWT HS256 propio, BCrypt, RBAC por rol | `security/` |
 | CVSS | `us.springett:cvss-calculator` 1.5.1 (solo CVSS 3.1) | `pom.xml` |
-| Base de datos | PostgreSQL 16 (ejecución) · driver JDBC `org.postgresql.Driver` · H2 en modo PostgreSQL solo para tests | `application.properties`, `src/test/resources` |
+| Base de datos | PostgreSQL 18.3 en la prueba integrada, driver PostgreSQL JDBC 42.7.14 y H2 en modo PostgreSQL en las pruebas automatizadas | Configuración y registro de pruebas |
 | Infraestructura | API HTTPS en el puerto **8443**, certificado autofirmado PKCS12 generado con `keytool` (`backend/scripts/generate-cert.*`); PostgreSQL en 5432; web de desarrollo en 5173 | README |
-| Cliente web | React 19.3 + Vite 8.3 + TypeScript 6.0 (Node 18+) | `desktop-client/package.json` |
+| Cliente web | React 19.3.1, Vite 8.3.8 y TypeScript 6.0. Prueba local con Node 26.7.0 | `desktop-client/package-lock.json` |
 | Cliente Android | Kotlin 2.2.10, Android Gradle Plugin 9.5.1, `minSdk` 26, `targetSdk` 37 | `android-app/` |
 | Pruebas | JUnit 5 + MockMvc (43 tests en verde: 37 anteriores + 6 de proveedores de Pablo), Postman colección de 71 peticiones en 8 carpetas; Newman (CLI de Postman) para ejecutarla por consola | `backend/src/test`, `backend/tests` |
-| Contenedores (opcional) | Docker Compose: postgres:16 + backend + web (nginx) | `docker-compose.yml` |
+| Despliegue probado | Backend y PostgreSQL arrancados directamente en Windows. La prueba con Docker Compose queda pendiente | README y registro de pruebas |
 
 ## 2. Arquitectura y datos
 
-- **Capas del backend:** `controller` (REST y validación de entrada) → `service` (reglas de negocio, transacciones) → `repository` (Spring Data JPA) → PostgreSQL. `dto` separa lo que viaja por la red de las entidades de `model`. El informe CSV usa JDBC (`JdbcTemplate`) en `ReportService`.
+- **Capas del backend.** El controlador recibe la petición y valida los datos de entrada. El servicio aplica las reglas y gestiona las transacciones. El repositorio lee o guarda los datos en PostgreSQL. Los DTO definen qué campos viajan entre el cliente y la API. Para el CSV usamos una consulta JDBC en `ReportService`.
 - **Diagrama ER:** `database/ER_diagrama.md` (fuente Mermaid) y figura siguiente.
 
 ![Diagrama entidad-relación](../diagramas/er.png)
@@ -33,7 +33,9 @@
 ## 3. Concurrencia y seguridad
 
 ### 3.1 Tareas en segundo plano (`ExecutorService`)
-`ReportService` crea un `ThreadPoolExecutor(1, 1, …, new ArrayBlockingQueue<>(8))`. `POST /api/reports` registra un trabajo `PENDING`, lo encola y responde `202 Accepted`; el hilo de fondo lo pasa a `RUNNING` y luego `COMPLETED` o `FAILED`. Un solo hilo con cola acotada impide que dos informes escriban a la vez en el directorio de informes y limita la carga; si la cola está llena, el trabajo termina `FAILED` y se pide reintentar.
+Cuando un ADMIN pide un informe con `POST /api/reports`, guardamos la petición en `jobs` como `PENDING` y devolvemos `202` con su identificador. El `ExecutorService` usa un hilo y deja hasta ocho informes en espera. Así solo se genera un CSV cada vez y la cola tiene un límite. Si se llena, el nuevo trabajo queda en `FAILED` con un mensaje para intentarlo más tarde.
+
+El hilo pone el trabajo en `RUNNING`, consulta los pendientes y usa `ProcessBuilder` para arrancar otro programa Java que escribe el CSV. Espera hasta 30 segundos y comprueba la salida. El resultado pasa a `COMPLETED` o `FAILED`. Quien pidió el informe puede consultar el estado por ID y descargar el CSV cuando esté listo.
 
 ### 3.2 Recurso compartido y condiciones de carrera
 Recurso compartido: **el estado de una vulnerabilidad** (varios analistas pueden cambiarlo a la vez).
@@ -46,7 +48,7 @@ Recurso compartido: **el estado de una vulnerabilidad** (varios analistas pueden
 Certificado local autofirmado PKCS12 (`keytool`, RSA 2048, SAN `localhost` y `127.0.0.1`), configurado con `server.ssl.*` en el puerto 8443. El keystore no se versiona (`backend/certs/` está en `.gitignore`). Los clientes de prueba aceptan el certificado de forma explícita (Postman sin verificación SSL o con el `.crt` como CA; Newman `--insecure`).
 
 ### 3.4 Autenticación y RBAC
-Login → JWT (8 h). `JwtAuthFilter` valida firma y caducidad en cada petición; `SecurityConfig` aplica las reglas en el servidor: VIEWER solo `GET`; ANALYST escribe activos, vulnerabilidades e importaciones; informes y trabajos solo ADMIN; rutas de proveedores de escritura reservadas a ADMIN. Contraseñas con BCrypt. Respuestas: `401` sin credencial válida, `403` sin permiso.
+Al iniciar sesión, la API devuelve un JWT que dura ocho horas. El servidor comprueba su firma y caducidad y aplica los permisos del rol. VIEWER puede consultar, ANALYST también puede gestionar activos y vulnerabilidades e importar datos, y ADMIN puede además editar proveedores y pedir informes. Las contraseñas se guardan como hash BCrypt. Una credencial inválida devuelve `401` y la falta de permiso devuelve `403`.
 
 ## 4. Casos de uso y diagramas
 Especificación completa (actores, precondiciones, flujo principal, flujos alternativos y postcondiciones) y diagramas de secuencia y actividad en [`docs/casos_de_uso.md`](../casos_de_uso.md): CU-01 login, CU-02 activos, CU-03 vulnerabilidad/CVSS, CU-04 cambio de estado con concurrencia, CU-05 importación con rollback, CU-06 informe asíncrono, CU-07 consulta. Diagramas principales:
@@ -67,12 +69,25 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 
 ## 5. Evidencias de ejecución
 - Suite JUnit (ejecutada el 11/12/2026 con `.\mvnw.cmd test`, Java 24.0.2): `Tests run: 43, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (37 anteriores + 6 de proveedores de Pablo). Una primera ejecución falló en `AuthSecurityTests` (esperaba 404 en `/api/providers` cuando T12 aún no existía) y se corrigió a 400.
-- Postman/Newman: **[COMPLETAR: captura del resultado de la colección con el backend arrancado]**.
+- **Postman/Newman.** La colección completa se ejecutó sobre la versión integrada `0c4ef0c`, con HTTPS, PostgreSQL 18.3 y una base aparte cargada con los datos iniciales. Newman 6.2.3 ejecutó **71 peticiones y 99 comprobaciones, con 0 fallos**. Se mantuvo la verificación SSL usando el certificado público local. El ADMIN descargó el CSV con `200` y el ANALYST recibió `403` al intentar descargarlo. [Resultado y comandos para repetirlo](../pruebas/RESULTADOS_HITO.md).
+- **Login web.** Compilaron React y TypeScript y pasó ESLint. Probamos la petición a través de Vite contra la API HTTPS. Un ANALYST válido recibió `200`, su rol y un token. Una contraseña incorrecta devolvió `401`.
 - Pruebas de proveedores (T12, de Pablo): 6 tests, incluidos en la suite anterior y en verde.
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
+![Extracto de la salida de Newman de la prueba integrada](../evidencias/NEWMAN_HITO_2026-12-11.png)
+
+| Comprobación | Qué se debe ver en la demo |
+| --- | --- |
+| T09 · Remediación | El caso pasa de ABIERTA a PENDIENTE_REMEDIACION, RESUELTA y CERRADA. En comentarios aparece la evidencia y en el historial se ve quién hizo cada cambio. |
+| T10 · Dos ediciones a la vez | Las dos peticiones salen con la misma versión. Una obtiene 200 y la otra 409. Solo la aceptada deja cambio, comentario y auditoría. |
+| T12 · Informe de proveedores | SoporteLocal no tiene activos, PagoSeguro tiene la revisión vencida y HostingSur cuenta una sola vez una vulnerabilidad vinculada a dos activos. Un ANALYST recibe 403 al intentar editar. |
+
+Estas son las comprobaciones previstas para la demo y revisión de Adri. Registraremos lo que salga cuando las ejecute él.
+
 ## 6. UI/UX
-Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). Enlace público de Figma (solo lectura): https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes. **[COMPLETAR: capturas de la web]**
+El cliente web ya permite entrar con usuario y contraseña. Envía los datos a `POST /api/auth/login`, muestra el usuario y el rol al entrar y avisa si las credenciales fallan. Queda incorporar las capturas del formulario y de la sesión iniciada.
+
+Los bocetos de Android muestran cómo se pasa del login a la lista, los filtros, el detalle y el cambio de estado. La carpeta `docs/ui/` incluye la correspondencia con los endpoints y las exportaciones. [Figma en modo lectura](https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes).
 
 ![Wireframes móviles](../ui/wireframes_moviles.png)
 
@@ -82,14 +97,14 @@ Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). E
 | IPE | Borradores en `docs/ipe/`: Lean Canvas, SWOT/competencia, presupuesto y plan de trabajo | Cifras reales del presupuesto, actas de reunión y portfolios (los completa el equipo) |
 | SGE | BPMN del proceso de proveedores, reglas de negocio y regla de riesgo en `docs/sge/` | Revisión por Pablo y validación del criterio de riesgo |
 | Digitalización | Diagrama de flujo de datos e informe borrador en `docs/digitalizacion/` | Revisar y completar el análisis con datos reales |
-| Sostenibilidad | Decálogo de buenas prácticas y plan de medición en `docs/sostenibilidad/` | Mediciones reales (aún no hay cifras) y auditoría ODS |
-| Inglés | README principal y de pruebas, glosario, resumen ejecutivo y guion de vídeo en `docs/english/` | Revisar el guion y grabar el vídeo en la entrega final |
+| Sostenibilidad | Informe, decálogo y plan de medición en `docs/sostenibilidad/` | Ejecutar las mediciones del plan y anotar los datos observados |
+| Inglés | README técnico en inglés, glosario, resumen ejecutivo y guion del vídeo en `docs/english/` | Revisar el guion y grabar el vídeo para la fase final |
 
 ## 8. Declaración de uso de IA
-Cada miembro declara aquí su uso de IA. Se incluye la de Alex (a revisar por él) y quedan los huecos de Adri y Pablo.
+Cada integrante indica qué hizo con ayuda de IA y qué comprobó personalmente.
 
 **Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y los borradores de los módulos transversales. Integré en mi rama los cambios de Adri y Pablo y corregí un fallo de un test existente tras esa integración. La suite completa la ejecuté yo en mi equipo (`.\mvnw.cmd test`, 43 de 43 correctos). Los commits llevan a Claude como coautor. Los resultados de tests y los commits de esta memoria son de mis ejecuciones en mi equipo, y me preparo para explicar en la defensa lo que hace el control de concurrencia de T10 (`@Version`, el 409 y por qué el segundo usuario no pisa el cambio del primero).
 
-**Adri.** **[COMPLETAR]** (en su ficha de T11 consta apoyo de Codex.)
+**Adri (borrador para confirmar).** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos personales de T09 y T10, la revisión de T12 y el tiempo real de T11 se anotarán cuando pueda confirmarlos.
 
 **Pablo.** **[COMPLETAR]**

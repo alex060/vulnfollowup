@@ -231,5 +231,5 @@ Start by reading sections 1-4 together. Each technical task has a rotating lead,
 
 Wireframes of the main Android screens (login, vulnerability list, filters, detail, status change, providers), their navigation flow and the API endpoint behind each screen: [`docs/ui/README.md`](docs/ui/README.md).
 
-* Figma prototype (public, read-only): _TODO: paste the public view-only link here before the deadline (how to export: `docs/ui/README.md`)._
+* Figma prototype (public, read-only): https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes
 * Static backup export: [`docs/ui/wireframes_resumen.png`](docs/ui/wireframes_resumen.png) and [`docs/ui/wireframes_moviles.pdf`](docs/ui/wireframes_moviles.pdf)

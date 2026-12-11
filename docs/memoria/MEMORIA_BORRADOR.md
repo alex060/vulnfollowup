@@ -72,7 +72,7 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
 ## 6. UI/UX
-Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). **[COMPLETAR: capturas de la web y enlace público de Figma]**
+Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). Enlace público de Figma (solo lectura): https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes. **[COMPLETAR: capturas de la web]**
 
 ![Wireframes móviles](../ui/wireframes_moviles.png)
 
@@ -88,7 +88,7 @@ Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). *
 ## 8. Declaración de uso de IA
 Cada miembro declara aquí su uso de IA. Se incluye la de Alex (a revisar por él) y quedan los huecos de Adri y Pablo.
 
-**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y los borradores de los módulos transversales. Los tests de T10 los ejecuté yo en mi equipo (`.\mvnw.cmd test`, 37 de 37 correctos). **[COMPLETAR: qué más has revisado, ejecutado y modificado tú, y qué eres capaz de explicar sin ayuda en la defensa.]**
+**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y los borradores de los módulos transversales. Integré en mi rama los cambios de Adri y Pablo y corregí un fallo de un test existente tras esa integración. La suite completa la ejecuté yo en mi equipo (`.\mvnw.cmd test`, 43 de 43 correctos). Los commits llevan a Claude como coautor. **[COMPLETAR: qué más has revisado, ejecutado y modificado tú, y qué eres capaz de explicar sin ayuda en la defensa.]**
 
 **Adri.** **[COMPLETAR]** (en su ficha de T11 consta apoyo de Codex.)
 

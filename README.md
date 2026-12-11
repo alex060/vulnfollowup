@@ -185,13 +185,6 @@ In this mode the backend runs on plain HTTP inside the private Docker network (`
 
 ---
 
-## UI/UX Design & Prototypes
-
-- **Figma (public, read-only):** _TODO: paste the public view-only link of the Figma file here before the deadline (instructions in `docs/ui/README.md`)._
-- **Static export of the mobile wireframes:** [`docs/ui/wireframes_moviles.pdf`](docs/ui/wireframes_moviles.pdf) and `docs/ui/*.png`.
-
----
-
 ## 6. Team Members & Contributions
 
 Tasks are split as "leads / reviews / demonstrates" (see `docs/equipo/TABLERO_COMPARTIDO.md`).
@@ -215,3 +208,10 @@ The Spanish step-by-step guide explains the requirements, implementation order, 
 - [Shared knowledge checklist](docs/equipo/CONOCIMIENTO.md)
 
 Start by reading sections 1-4 together. Each technical task has a rotating lead, reviewer, and demonstrator. The task board and knowledge checklist start as pending; they describe planned work, not completed implementation.
+
+## 9. UI/UX Design & Prototypes
+
+Wireframes of the main Android screens (login, vulnerability list, filters, detail, status change, providers), their navigation flow and the API endpoint behind each screen: [`docs/ui/README.md`](docs/ui/README.md).
+
+* Figma prototype (public, read-only): _TODO: paste the public view-only link here before the deadline (how to export: `docs/ui/README.md`)._
+* Static backup export: [`docs/ui/wireframes_resumen.png`](docs/ui/wireframes_resumen.png) and [`docs/ui/wireframes_moviles.pdf`](docs/ui/wireframes_moviles.pdf)

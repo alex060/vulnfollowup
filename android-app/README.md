@@ -21,4 +21,13 @@ This module contains the native Android client for VulnFollowUp.
 2. Esperar la sincronización de Gradle (`Gradle Sync`).
 3. Seleccionar un emulador Android (API 26+) o dispositivo físico con depuración USB habilitada.
 4. Ejecutar con **Run 'app'** (`Shift + F10`).
-5. La pantalla inicial mostrará el mensaje básico con Jetpack Compose.
+5. La pantalla inicial es el **login** contra la API (T15).
+
+## Conexión y login (T15)
+
+* Pantalla de login (`ui/LoginScreen.kt`) con estados de carga y error; llama a `POST /api/auth/login` y después a `GET /api/auth/me` con el token (`data/ApiClient.kt`, sin librerías externas).
+* **Dirección del backend:** `ApiClient.baseUrl`, por defecto `http://10.0.2.2:8080` (el "localhost" del PC visto desde el emulador). En un móvil físico usa la IP del PC.
+* En desarrollo se permite HTTP solo hacia `10.0.2.2` y `localhost` (`res/xml/network_security_config.xml`). Con HTTPS y certificado autofirmado hay que añadirlo ahí.
+* Usuarios de prueba: `admin / Admin123!`, `analyst / Analyst123!`, `viewer / Viewer123!`.
+* Prueba: arrancar el backend, abrir la app en el emulador, entrar con cada usuario (muestra usuario y rol) y con una contraseña mala (muestra "Usuario o contraseña incorrectos").
+

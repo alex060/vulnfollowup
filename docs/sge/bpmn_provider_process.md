@@ -1,20 +1,34 @@
-# Proceso de gestión de proveedores TIC - BORRADOR (para pasar a BPMN)
+# Proceso de negocio: gestión de un proveedor TIC (T12)
 
-Mermaid como primer esquema; el BPMN final (`bpmn_provider_process.png` o `.pdf`) se dibuja en bpmn.io, Bizagi o draw.io con los mismos pasos y los carriles ADMIN / ANALYST / Sistema.
+Carriles: **ADMIN** (da de alta y revisa), **Sistema** (calcula el riesgo), **ANALYST** (gestiona las vulnerabilidades de los activos).
 
 ```mermaid
 flowchart TD
-    A([Inicio: se contrata un servicio TIC]) --> B[ADMIN da de alta el proveedor]
-    B --> C[ADMIN evalúa la criticidad: BAJA, MEDIA o ALTA]
-    C --> D[Registrar contrato, contacto y fecha de revisión]
-    D --> E[ANALYST vincula los activos que presta el proveedor]
-    E --> F[El sistema calcula el riesgo en cada consulta]
-    F --> G{¿Criticidad ALTA y vulnerabilidad crítica pendiente?}
-    G -- Sí --> H[Aviso EN RIESGO: priorizar remediación]
-    H --> I[ANALYST gestiona la vulnerabilidad hasta RESUELTA]
-    I --> F
-    G -- No --> J{¿Revisión con más de 12 meses?}
-    J -- Sí --> K[Aviso REVISIÓN PENDIENTE: ADMIN revisa y actualiza la fecha]
-    K --> F
-    J -- No --> L([Proveedor bajo control])
+    subgraph ADMIN
+        A([Inicio: nuevo proveedor TIC]) --> B[Alta: nombre, servicio, contacto]
+        B --> C{Criticidad<br/>BAJA / MEDIA / ALTA}
+        C --> D[Registrar contrato<br/>y fecha de revisión]
+        D --> E[Vincular activos<br/>que presta el proveedor]
+        R[Revisión periódica<br/>actualizar última revisión]
+    end
+    subgraph Sistema
+        E --> F[Consultar informe<br/>GET /providers/id/report]
+        F --> G{Criticidad ALTA <b>y</b><br/>vulnerabilidad CRITICA<br/>ABIERTA o PENDIENTE?}
+        G -- Sí --> H[[EN RIESGO]]
+        G -- No --> I[Sin riesgo crítico]
+        F --> J{Última revisión<br/>hace más de 12 meses?}
+        J -- Sí --> K[[REVISIÓN PENDIENTE]]
+        J -- No --> L[Revisión al día]
+    end
+    subgraph ANALYST
+        H --> M[Remediar: asignar responsable<br/>y fecha objetivo]
+        M --> N[Resolver con evidencia]
+        N --> F
+    end
+    K --> R
+    R --> F
+    I --> Z([Fin / siguiente revisión])
+    L --> Z
 ```
+
+Cada paso tiene su endpoint: alta `POST /api/providers`, edición/revisión `PATCH /api/providers/{id}`, informe `GET /api/providers/{id}/report`, remediación `PATCH /api/vulnerabilities/{id}/status`.

@@ -6,7 +6,7 @@ Marcad con `[x]` lo que hagáis. Una revisión o demo solo cuenta si la hace la 
 ## Para los tres, ya
 - [ ] `git pull` y copiar `.env.example` a `.env` (rellenar `DB_PASSWORD`, `JWT_SECRET` de 32+ caracteres y `SSL_KEYSTORE_PASSWORD`).
 - [ ] Generar el certificado: `cd backend` y `.\scripts\generate-cert.ps1`.
-- [ ] `.\mvnw.cmd test` en verde (deben salir 45 tests: los 37 anteriores + 8 de proveedores).
+- [ ] `.\mvnw.cmd test` en verde (deben salir 42 tests: los 37 anteriores + 5 de proveedores de Pablo).
 - [ ] Arrancar el backend y abrir `https://localhost:8443/api/health`.
 - [ ] Pasar la colección Postman (`backend/tests/README.md`) con el backend arrancado y guardar una captura del resultado para la memoria.
 
@@ -14,10 +14,10 @@ Marcad con `[x]` lo que hagáis. Una revisión o demo solo cuenta si la hace la 
 - [ ] **Revisar T10** (Alex): ejecutar `ConcurrencyControllerTests`, leer `FICHA_T10_Alex.md` y aportar una prueba, corrección o mejora propia; anotarlo en la ficha.
 - [ ] **Revisar T08** (Adri): importar el lote inválido y luego el de 20 válidos (carpeta 05 de Postman).
 - [ ] **Revisar T02, T04, T14 y T16** cuando toque (T14 y T16 son de la entrega final).
-- [ ] **T12 (suya):** leer `FICHA_T12_Pablo.md` y `docs/sge/REGLA_RIESGO_PROVEEDORES.md`; ejecutar `ProviderControllerTests`; poder explicar las 3 preguntas de la ficha. El código lo escribió Claude: tiene que entenderlo y decirlo en la declaración de IA.
+- [ ] **T12 (suya, ya subida a `main`):** ejecutar `ProviderControllerTests` (5 pruebas), leer `FICHA_T12_Pablo.md` y `docs/sge/provider_business_rules.md` y poder explicar la regla de riesgo y las preguntas de la ficha. Si usó Claude para escribirla, tiene que decirlo en su declaración de IA.
 - [ ] **T09:** anotar su tiempo real y quitar el "pendiente de ejecutar" (la suite completa ya pasó).
 - [ ] **Demostrar** T05 (activos), T11 (informe en segundo plano), T07 y T13 (esta última es de la entrega final).
-- [ ] **T15 (esqueleto Android):** abrir `android-app/` en Android Studio, sincronizar Gradle, comprobar que compila y que el login funciona (ver `android-app/README.md`). Está escrito sin compilar.
+- [ ] **T15 (esqueleto Android, ya subido a `main`):** abrir `android-app/` en Android Studio, sincronizar Gradle y comprobar que compila y que el login funciona (ver `android-app/README.md`).
 - [ ] **Memoria común** (coordina): ya hay un PDF borrador con diagramas (`docs/memoria/Memoria_DAM2_vulnfollowup_BORRADOR.pdf`). Completar los huecos [COMPLETAR] de `MEMORIA_BORRADOR.md`, volver a exportar y recoger las declaraciones de IA de Adri y Pablo.
 - [ ] **IPE:** revisar `docs/ipe/` (Lean Canvas, DAFO, presupuesto, plan) y rellenar los huecos [COMPLETAR]; escribir las actas y el `portfolios.md` (no se pueden generar a posteriori).
 

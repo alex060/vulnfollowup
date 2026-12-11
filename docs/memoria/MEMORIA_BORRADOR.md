@@ -16,7 +16,7 @@
 | Infraestructura | API HTTPS en el puerto **8443**, certificado autofirmado PKCS12 generado con `keytool` (`backend/scripts/generate-cert.*`); PostgreSQL en 5432; web de desarrollo en 5173 | README |
 | Cliente web | React 19.3 + Vite 8.3 + TypeScript 6.0 (Node 18+) | `desktop-client/package.json` |
 | Cliente Android | Kotlin 2.2.10, Android Gradle Plugin 9.5.1, `minSdk` 26, `targetSdk` 37 | `android-app/` |
-| Pruebas | JUnit 5 + MockMvc (37 tests verificados; 45 con los 8 de proveedores T12), Postman colección de 59 peticiones; Newman (CLI de Postman) para ejecutarla por consola | `backend/src/test`, `backend/tests` |
+| Pruebas | JUnit 5 + MockMvc (37 tests verificados antes de integrar T12; 42 con las 5 pruebas de proveedores de Pablo), Postman colección de 71 peticiones en 8 carpetas; Newman (CLI de Postman) para ejecutarla por consola | `backend/src/test`, `backend/tests` |
 | Contenedores (opcional) | Docker Compose: postgres:16 + backend + web (nginx) | `docker-compose.yml` |
 
 ## 2. Arquitectura y datos
@@ -68,7 +68,7 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 ## 5. Evidencias de ejecución
 - Suite JUnit: `Tests run: 37, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
 - Postman/Newman: **[COMPLETAR: captura del resultado de la colección con el backend arrancado]**.
-- Pruebas de proveedores (T12): 8 tests escritos, **pendientes de ejecutar** en el momento de redactar este borrador.
+- Pruebas de proveedores (T12, de Pablo): 5 tests, **pendientes de ejecutar** en el momento de redactar este borrador (con ellas la suite debería dar 42).
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
 ## 6. UI/UX
@@ -88,7 +88,7 @@ Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). *
 ## 8. Declaración de uso de IA
 Cada miembro declara aquí su uso de IA. Se incluye la de Alex (a revisar por él) y quedan los huecos de Adri y Pablo.
 
-**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la colección Postman; la especificación de casos de uso y los diagramas; el módulo de proveedores T12 (que corresponde a Pablo); un esqueleto de login para Android; el README y los borradores de los módulos transversales. Los tests de T10 los ejecuté yo en mi equipo (`.\mvnw.cmd test`, 37 de 37 correctos). **[COMPLETAR: qué más has revisado, ejecutado y modificado tú, y qué eres capaz de explicar sin ayuda en la defensa.]**
+**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y los borradores de los módulos transversales. Los tests de T10 los ejecuté yo en mi equipo (`.\mvnw.cmd test`, 37 de 37 correctos). **[COMPLETAR: qué más has revisado, ejecutado y modificado tú, y qué eres capaz de explicar sin ayuda en la defensa.]**
 
 **Adri.** **[COMPLETAR]** (en su ficha de T11 consta apoyo de Codex.)
 

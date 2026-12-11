@@ -1,48 +1,40 @@
-# API tests (Postman / Newman)
+# Pruebas de la API (T18)
 
-Files:
+Ficheros:
 
-| File | Purpose |
-| --- | --- |
-| `VulnFollowUp.postman_collection.json` | 59 requests in 7 folders, each with automatic assertions (`pm.test`). |
-| `VulnFollowUp.local.postman_environment.json` | Environment `VulnFollowUp - Local`: `baseUrl` (`https://localhost:8443`) and the three sample users. |
+* `VulnFollowUp.postman_collection.json`: 71 peticiones agrupadas en 8 carpetas (00 a 07), cada una con sus `pm.test`.
+* `VulnFollowUp.postman_environment.json`: `baseUrl` y los tres usuarios de prueba (`admin`, `analyst`, `viewer`).
 
-## Sample users (synthetic data from `database/seed_data.sql`)
+## Requisitos
 
-| User | Password | Role |
-| --- | --- | --- |
-| `admin` | `Admin123!` | ADMIN |
-| `analyst` | `Analyst123!` | ANALYST |
-| `viewer` | `Viewer123!` | VIEWER |
+1. Base de datos creada con `database/schema.sql` y `database/seed_data.sql` (los activos 1-6 y el proveedor 1 deben existir).
+2. Backend arrancado (`cd backend && ./mvnw spring-boot:run`). Por defecto `https://localhost:8443` (HTTPS con certificado autofirmado; si arrancas con `SSL_ENABLED=false` usa `http://localhost:8080` en `baseUrl`). Desactiva la verificacion de certificados autofirmados (Postman: *Settings > SSL certificate verification: OFF*; Newman: `--insecure`).
 
-## What is covered
+## Postman
 
-- Login with the 3 roles, wrong password (401), missing/forged token (401).
-- Create and list assets; create, filter (`severidad`, `estado`, `assetId`) and read vulnerabilities.
-- CVSS validation: incoherent score/severity, score out of range, unsupported CVSS version (all 400).
-- Status workflow with optimistic locking (200 / stale version 409 / invalid transition 400) and audit history.
-- Transactional JSON import: 20 valid records (201), duplicated batch (409), batch with one invalid record (400) and
-  proof that nothing from the failed batch was stored (404 on the valid record of that batch).
-- RBAC: VIEWER cannot write (403), ADMIN creates a provider and reads its risk report; ANALYST/VIEWER cannot create or edit providers (403); ANALYST cannot launch reports (403), ADMIN launches an async report (202).
+1. *Import* de los dos ficheros.
+2. Selecciona el entorno **VulnFollowUp local**.
+3. *Run collection* con todas las carpetas, en orden. Las carpetas dependen de las anteriores (tokens e identificadores se guardan en variables de la coleccion).
 
-## Run with the Postman app
-
-1. Start PostgreSQL (with `database/schema.sql` + `database/seed_data.sql` loaded) and the backend with HTTPS (see the main README).
-2. Postman -> Import -> both `.json` files. Select the environment `VulnFollowUp - Local`.
-3. **Settings -> General -> turn OFF "SSL certificate verification"** (the certificate is self-signed), or add
-   `backend/certs/vulnfollowup.crt` under Settings -> Certificates -> CA certificates.
-4. Right-click the collection -> **Run collection** (keep the folder order).
-
-Each run generates a new `runId`, so it can be repeated without clearing the database.
-
-## Run with Newman (CLI)
+## Newman (linea de comandos)
 
 ```bash
-npm install -g newman
-cd backend
-newman run tests/VulnFollowUp.postman_collection.json \
-  -e tests/VulnFollowUp.local.postman_environment.json \
-  --insecure
+npx newman run backend/tests/VulnFollowUp.postman_collection.json \
+  -e backend/tests/VulnFollowUp.postman_environment.json
+# con HTTPS autofirmado: anadir --insecure
 ```
 
-`--insecure` is needed only because the local certificate is self-signed.
+## Que cubre
+
+| Carpeta | Prueba del plan (`docs/pruebas/PRUEBAS_INTEGRADAS_T18.md`) |
+| :--- | :--- |
+| 00 Salud | P01 |
+| 01 Autenticacion y roles | P02 (login con los tres roles, 401, 400, token manipulado) |
+| 02 Activos | P03 |
+| 03 Vulnerabilidades, CVSS y filtros | P04, P05, P08 |
+| 04 Ciclo de vida y auditoria | P09 y el 409 de version (la base de P10) |
+| 05 Importacion JSON | P06 (20 validas) y P07 (rollback total) |
+| 06 Proveedores | P12 (solo ADMIN escribe) |
+| 07 Informe en segundo plano | P11 |
+
+La coleccion es **repetible**: cada ejecucion crea activos, proveedores y vulnerabilidades con nombres e identificadores nuevos, asi que no hace falta reiniciar la base entre ejecuciones.

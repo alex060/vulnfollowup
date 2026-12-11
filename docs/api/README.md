@@ -204,32 +204,44 @@
 * **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`. `404` si no existe.
 
 #### `POST /api/providers`
-* **Acceso:** solo `ADMIN` (`ANALYST` y `VIEWER` reciben `403`).
-* **Request Body:** `{ "nombre": "HostingSur", "servicio": "Hosting Cloud", "criticidad": "ALTA", "contratoReferencia": "CONT-2026-091", "contacto": "soporte@hostingsur.ejemplo.es", "ultimaRevision": "2026-10-15" }`. Obligatorios: `nombre`, `servicio`, `criticidad` (`BAJA`, `MEDIA` o `ALTA`).
-* **Respuestas:** `201 Created` con el proveedor; `400` si falta un campo o la criticidad no es válida; `409` si ya existe un proveedor con ese nombre (sin distinguir mayúsculas).
+* **Acceso:** solo `ADMIN` (`403` para `ANALYST` y `VIEWER`).
+* **Request Body:**
+```json
+{
+  "nombre": "HostingSur",
+  "servicio": "Hosting Cloud e Infraestructura",
+  "criticidad": "ALTA",
+  "contratoReferencia": "CONT-2026-091",
+  "contacto": "soporte@hostingsur.ejemplo.es",
+  "ultimaRevision": "2026-10-15"
+}
+```
+* **Respuesta:** `201 Created` con el proveedor y `revisionPendiente`. `400` si la criticidad no es `BAJA`/`MEDIA`/`ALTA`, falta un campo obligatorio o la revisión es futura. `409` si ya existe el nombre.
 
 #### `PATCH /api/providers/{id}`
-* **Acceso:** solo `ADMIN`. Solo se cambian los campos que vengan informados. `200`, `400`, `404` o `409` (nombre repetido).
+* **Acceso:** solo `ADMIN`. Todos los campos son opcionales (también `activo`). `200 OK`, `404`, `409` (nombre repetido).
 
 #### `GET /api/providers/{id}/report`
 * **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`.
-* **Propósito:** Resumen de riesgo del proveedor. Una vulnerabilidad que afecte a varios activos del mismo proveedor se cuenta **una sola vez**.
-* **Regla de riesgo** (detalle en `docs/sge/REGLA_RIESGO_PROVEEDORES.md`): pendiente = `ABIERTA` o `PENDIENTE_REMEDIACION`; `enRiesgo` = criticidad `ALTA` **y** alguna pendiente `CRITICA`; `revisionPendiente` = sin fecha de revisión o con más de 12 meses; nivel `ALTO` si `enRiesgo`, `MEDIO` si hay pendientes o revisión pendiente, `BAJO` en otro caso. Se calcula en cada consulta.
+* **Propósito:** Resumen de riesgos del proveedor. Cada vulnerabilidad cuenta **una sola vez** aunque afecte a varios activos del mismo proveedor. Se calcula siempre desde los datos actuales (regla en `docs/sge/provider_business_rules.md`).
 * **Respuesta (`200 OK`):**
 ```json
 {
   "providerId": 1,
   "nombre": "HostingSur",
   "criticidad": "ALTA",
-  "totalActivos": 3,
-  "totalVulnerabilidadesPendientes": 2,
-  "vulnerabilidadesCriticas": 1,
-  "enRiesgo": true,
+  "ultimaRevision": "2026-10-15",
   "revisionPendiente": false,
+  "enRiesgo": true,
   "nivelRiesgoCalculado": "ALTO",
-  "vulnerabilidadesPendientes": [
-    { "id": "VFU-0001", "titulo": "Inyección SQL", "severidad": "CRITICA", "estado": "ABIERTA", "fechaObjetivo": null }
-  ]
+  "totalActivos": 3,
+  "totalVulnerabilidadesPendientes": 1,
+  "vulnerabilidadesCriticas": 1,
+  "activos": [{ "id": 1, "nombre": "API de pagos", "entorno": "PRODUCCION" }],
+  "pendientes": [{
+    "id": "VFU-0001", "titulo": "Inyección SQL", "estado": "ABIERTA", "severidad": "CRITICA",
+    "score": 9.8, "fechaObjetivo": "2026-12-01", "activosAfectados": ["API de pagos", "Servidor de Base de Datos Principal"]
+  }]
 }
 ```
 

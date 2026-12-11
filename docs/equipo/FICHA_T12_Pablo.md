@@ -18,5 +18,5 @@
   - ¿Por qué no se suma dos veces un problema compartido? La consulta usa `DISTINCT` por vulnerabilidad.
 * **Aportación de revisión (pendiente de Adri):** proveedor sin activos, otro con revisión vencida y una vulnerabilidad compartida por dos activos.
 * **Demostración (pendiente de Alex):** crea un proveedor como ADMIN, lo vincula a un activo, abre el informe y comprueba que ANALYST no puede editar.
-* **Tiempo real:** Pablo: _[completar]_ min.
+* **Tiempo real:** Pablo: aprox. 60 min (estimado por Pablo).
 * **Estado y siguiente paso:** Entregada por Pablo (pendiente de revisión de Adri y demo de Alex). Se cierra cuando T09 esté terminada.

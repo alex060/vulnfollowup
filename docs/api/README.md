@@ -1,7 +1,7 @@
 # Especificación del Contrato Inicial de la API REST (T01)
 
 * **Versión:** 1.0.0 (Borrador inicial acordado por Alex para T01)
-* **Base URL:** `http://localhost:8080/api`
+* **Base URL:** `https://localhost:8443/api` (certificado local autofirmado)
 * **Formato de intercambio:** `application/json;charset=UTF-8`
 
 ---
@@ -150,7 +150,7 @@
 }
 ```
 * **Respuesta (`200 OK`):** Devuelve el objeto actualizado con `version: 1`.
-* **Respuesta (`409 Conflict`):** Si `versionActual` no coincide con la versión en base de datos.
+* **Respuesta (`409 Conflict`):** Si `versionActual` no coincide con la versión en base de datos. También si dos peticiones leyeron la misma versión y llegan a la vez (T10): la primera en guardar gana y la otra recibe `409` con el mensaje «Otra persona ha modificado este registro. Actualiza y revisa tu cambio». De la rechazada no queda estado, comentario ni auditoría. El cliente debe refrescar (`GET /api/vulnerabilities/{id}`), revisar el dato actual y decidir si repite su cambio; no se reintenta automáticamente.
 * **Transiciones permitidas:** `ABIERTA` a `PENDIENTE_REMEDIACION` (exige `responsable` y `fechaObjetivo`), `PENDIENTE_REMEDIACION` a `RESUELTA` (exige `evidencia`), `RESUELTA` a `CERRADA` y `RESUELTA` a `PENDIENTE_REMEDIACION` (reapertura). `CERRADA` es final.
 * **Respuesta (`400 Bad Request`):** Estado inválido, transición no permitida o falta responsable, fecha o evidencia. No se guarda nada.
 * Cada cambio válido guarda en la misma transacción el estado, un comentario con la evidencia y un evento de auditoría.
@@ -200,18 +200,36 @@
 ]
 ```
 
+#### `GET /api/providers/{id}`
+* **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`. `404` si no existe.
+
+#### `POST /api/providers`
+* **Acceso:** solo `ADMIN` (`ANALYST` y `VIEWER` reciben `403`).
+* **Request Body:** `{ "nombre": "HostingSur", "servicio": "Hosting Cloud", "criticidad": "ALTA", "contratoReferencia": "CONT-2026-091", "contacto": "soporte@hostingsur.ejemplo.es", "ultimaRevision": "2026-10-15" }`. Obligatorios: `nombre`, `servicio`, `criticidad` (`BAJA`, `MEDIA` o `ALTA`).
+* **Respuestas:** `201 Created` con el proveedor; `400` si falta un campo o la criticidad no es válida; `409` si ya existe un proveedor con ese nombre (sin distinguir mayúsculas).
+
+#### `PATCH /api/providers/{id}`
+* **Acceso:** solo `ADMIN`. Solo se cambian los campos que vengan informados. `200`, `400`, `404` o `409` (nombre repetido).
+
 #### `GET /api/providers/{id}/report`
 * **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`.
-* **Propósito:** Resumen de riesgos DORA del proveedor sin duplicar conteos si una vulnerabilidad afecta a múltiples activos del mismo proveedor.
+* **Propósito:** Resumen de riesgo del proveedor. Una vulnerabilidad que afecte a varios activos del mismo proveedor se cuenta **una sola vez**.
+* **Regla de riesgo** (detalle en `docs/sge/REGLA_RIESGO_PROVEEDORES.md`): pendiente = `ABIERTA` o `PENDIENTE_REMEDIACION`; `enRiesgo` = criticidad `ALTA` **y** alguna pendiente `CRITICA`; `revisionPendiente` = sin fecha de revisión o con más de 12 meses; nivel `ALTO` si `enRiesgo`, `MEDIO` si hay pendientes o revisión pendiente, `BAJO` en otro caso. Se calcula en cada consulta.
 * **Respuesta (`200 OK`):**
 ```json
 {
   "providerId": 1,
   "nombre": "HostingSur",
+  "criticidad": "ALTA",
   "totalActivos": 3,
-  "totalVulnerabilidadesPendientes": 1,
+  "totalVulnerabilidadesPendientes": 2,
   "vulnerabilidadesCriticas": 1,
-  "nivelRiesgoCalculado": "ALTO"
+  "enRiesgo": true,
+  "revisionPendiente": false,
+  "nivelRiesgoCalculado": "ALTO",
+  "vulnerabilidadesPendientes": [
+    { "id": "VFU-0001", "titulo": "Inyección SQL", "severidad": "CRITICA", "estado": "ABIERTA", "fechaObjetivo": null }
+  ]
 }
 ```
 

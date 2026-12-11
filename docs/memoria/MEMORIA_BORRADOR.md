@@ -1,0 +1,95 @@
+# Memoria del hito de seguimiento (60-70%) - VulnFollowUp
+
+
+**Integrantes:** Alex, Adri, Pablo · **Centro:** Instituto Nebrija FP · **Curso:** 2026-2027 · **Entrega:** 11/12/2026
+
+## 1. Stack tecnológico y versiones
+
+| Componente | Tecnología / versión | Fuente |
+| --- | --- | --- |
+| JDK | Java 21 (destino de compilación; las pruebas se han ejecutado también con JDK 24.0.2) | `pom.xml` (`java.version` 21) |
+| Maven | Maven Wrapper con Apache Maven 3.10.1 | `backend/.mvn/wrapper/maven-wrapper.properties` |
+| Spring Boot | 4.1.2 (Spring Framework 7, Hibernate 7.4.13): `starter-webmvc`, `data-jpa`, `validation`, `security` | `pom.xml` |
+| Seguridad | Spring Security + JWT HS256 propio, BCrypt, RBAC por rol | `security/` |
+| CVSS | `us.springett:cvss-calculator` 1.5.1 (solo CVSS 3.1) | `pom.xml` |
+| Base de datos | PostgreSQL 16 (ejecución) · driver JDBC `org.postgresql.Driver` · H2 en modo PostgreSQL solo para tests | `application.properties`, `src/test/resources` |
+| Infraestructura | API HTTPS en el puerto **8443**, certificado autofirmado PKCS12 generado con `keytool` (`backend/scripts/generate-cert.*`); PostgreSQL en 5432; web de desarrollo en 5173 | README |
+| Cliente web | React 19.3 + Vite 8.3 + TypeScript 6.0 (Node 18+) | `desktop-client/package.json` |
+| Cliente Android | Kotlin 2.2.10, Android Gradle Plugin 9.5.1, `minSdk` 26, `targetSdk` 37 | `android-app/` |
+| Pruebas | JUnit 5 + MockMvc (37 tests verificados; 45 con los 8 de proveedores T12), Postman colección de 59 peticiones; Newman **[COMPLETAR versión instalada]** | `backend/src/test`, `backend/tests` |
+| Contenedores (opcional) | Docker Compose: postgres:16 + backend + web (nginx) | `docker-compose.yml` |
+
+## 2. Arquitectura y datos
+
+- **Capas del backend:** `controller` (REST y validación de entrada) → `service` (reglas de negocio, transacciones) → `repository` (Spring Data JPA) → PostgreSQL. `dto` separa lo que viaja por la red de las entidades de `model`. El informe CSV usa JDBC (`JdbcTemplate`) en `ReportService`.
+- **Diagrama ER:** `database/ER_diagrama.md` (fuente Mermaid) y figura siguiente.
+
+![Diagrama entidad-relación](../diagramas/er.png)
+
+- **Justificación del modelo:** relación N:M `vulnerabilities` ↔ `assets` (una vulnerabilidad afecta a varios activos); una valoración CVSS actual por vulnerabilidad; comentarios y eventos de auditoría ligados a usuario; `jobs` para los trabajos en segundo plano; `providers` opcional por activo; la columna `version` de `vulnerabilities` sostiene el control de concurrencia.
+- **Reproducibilidad de la base de datos:** `database/schema.sql` + `database/seed_data.sql` (datos sintéticos, 3 usuarios con BCrypt).
+- **Configuración externalizada:** `application.properties` solo contiene `${VARIABLES}`; los valores reales van en `.env` (no versionado). Plantilla: `.env.example`.
+
+## 3. Concurrencia y seguridad
+
+### 3.1 Tareas en segundo plano (`ExecutorService`)
+`ReportService` crea un `ThreadPoolExecutor(1, 1, …, new ArrayBlockingQueue<>(8))`. `POST /api/reports` registra un trabajo `PENDING`, lo encola y responde `202 Accepted`; el hilo de fondo lo pasa a `RUNNING` y luego `COMPLETED` o `FAILED`. Un solo hilo con cola acotada impide que dos informes escriban a la vez en el directorio de informes y limita la carga; si la cola está llena, el trabajo termina `FAILED` y se pide reintentar.
+
+### 3.2 Recurso compartido y condiciones de carrera
+Recurso compartido: **el estado de una vulnerabilidad** (varios analistas pueden cambiarlo a la vez).
+- Mecanismo: **bloqueo optimista** con `@Version` (JPA) más comprobación explícita de `versionActual` en `RemediationService.changeStatus`, dentro de una transacción `@Transactional`. Quien guarda primero gana; el segundo recibe `409 Conflict` y no deja estado, comentario ni auditoría.
+- Por qué optimista y no `synchronized`/`ReentrantLock`: el backend puede tener varias instancias y el conflicto debe resolverse en la base de datos, no en la memoria de un solo proceso; además no bloquea a los usuarios que leen.
+- Evidencia: `ConcurrencyControllerTests` (2 tests). El primero demuestra el fallo **sin** protección (con SQL que ignora la versión, uno de los dos cambios se pisa); el segundo lanza dos peticiones simultáneas forzadas con `CyclicBarrier` y comprueba que resultan `200` y `409`, versión 1, 1 comentario y 1 evento de auditoría, y que el perdedor puede reintentar con la versión nueva.
+- Limitaciones conocidas: `/assessment` no lleva versión (gana la última); altas simultáneas con el mismo id o primera valoración CVSS concurrente terminan en error de clave única (500) en vez de 409. **[COMPLETAR: decidid si lo corregís o lo dejáis documentado]**
+
+### 3.3 HTTPS
+Certificado local autofirmado PKCS12 (`keytool`, RSA 2048, SAN `localhost` y `127.0.0.1`), configurado con `server.ssl.*` en el puerto 8443. El keystore no se versiona (`backend/certs/` está en `.gitignore`). Los clientes de prueba aceptan el certificado de forma explícita (Postman sin verificación SSL o con el `.crt` como CA; Newman `--insecure`).
+
+### 3.4 Autenticación y RBAC
+Login → JWT (8 h). `JwtAuthFilter` valida firma y caducidad en cada petición; `SecurityConfig` aplica las reglas en el servidor: VIEWER solo `GET`; ANALYST escribe activos, vulnerabilidades e importaciones; informes y trabajos solo ADMIN; rutas de proveedores de escritura reservadas a ADMIN. Contraseñas con BCrypt. Respuestas: `401` sin credencial válida, `403` sin permiso.
+
+## 4. Casos de uso y diagramas
+Especificación completa (actores, precondiciones, flujo principal, flujos alternativos y postcondiciones) y diagramas de secuencia y actividad en [`docs/casos_de_uso.md`](../casos_de_uso.md): CU-01 login, CU-02 activos, CU-03 vulnerabilidad/CVSS, CU-04 cambio de estado con concurrencia, CU-05 importación con rollback, CU-06 informe asíncrono, CU-07 consulta. Diagramas principales:
+
+![Casos de uso](../diagramas/cu_general.png)
+
+![Secuencia: login](../diagramas/seq_login.png)
+
+![Secuencia: cambio de estado con conflicto (T10)](../diagramas/seq_concurrencia.png)
+
+![Secuencia: importación con rollback](../diagramas/seq_import.png)
+
+![Secuencia: informe asíncrono](../diagramas/seq_informe.png)
+
+![Actividad: ciclo de vida](../diagramas/act_estados.png)
+
+![Actividad: importación](../diagramas/act_import.png)
+
+## 5. Evidencias de ejecución
+- Suite JUnit: `Tests run: 37, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
+- Postman/Newman: **[COMPLETAR: captura del resultado de la colección con el backend arrancado]**.
+- Pruebas de proveedores (T12): 8 tests escritos, **pendientes de ejecutar** en el momento de redactar este borrador.
+- Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
+
+## 6. UI/UX
+Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). **[COMPLETAR: capturas de la web y enlace público de Figma]**
+
+![Wireframes móviles](../ui/wireframes_moviles.png)
+
+## 7. Estado de los módulos transversales
+| Módulo | Estado real hoy | Qué falta |
+| --- | --- | --- |
+| IPE | Solo README descriptivo en `docs/ipe/` | Lean Canvas, presupuesto, Gantt, actas **[COMPLETAR]** |
+| SGE | Solo README en `docs/sge/` | BPMN de proveedores y reglas de negocio **[COMPLETAR]** |
+| Digitalización | Solo README en `docs/digitalizacion/` | Análisis y flujos de datos **[COMPLETAR]** |
+| Sostenibilidad | Solo README en `docs/sostenibilidad/` | Auditoría ODS y buenas prácticas **[COMPLETAR]** |
+| Inglés | README principal y de pruebas en inglés | Glosario, resumen ejecutivo y guion de vídeo **[COMPLETAR]** |
+
+## 8. Declaración de uso de IA
+Cada miembro declara aquí su uso de IA. Se incluye la de Alex (a revisar por él) y quedan los huecos de Adri y Pablo.
+
+**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la colección Postman; la especificación de casos de uso y los diagramas; el módulo de proveedores T12 (que corresponde a Pablo); un esqueleto de login para Android; el README y los borradores de los módulos transversales. Los tests de T10 los ejecuté yo en mi equipo (`.\mvnw.cmd test`, 37 de 37 correctos). **[COMPLETAR: qué más has revisado, ejecutado y modificado tú, y qué eres capaz de explicar sin ayuda en la defensa.]**
+
+**Adri.** **[COMPLETAR]** (en su ficha de T11 consta apoyo de Codex.)
+
+**Pablo.** **[COMPLETAR]**

@@ -2,7 +2,7 @@
 
 [![Project](https://img.shields.io/badge/Project-Intermodular%202º%20DAM-blue.svg)](#)
 [![Regulation](https://img.shields.io/badge/Compliance-EU%20DORA%202022%2F2554-green.svg)](#)
-[![CVSS](https://img.shields.io/badge/Standard-CVSS%20v3.1%20%2F%20v4.0-orange.svg)](#)
+[![CVSS](https://img.shields.io/badge/Standard-CVSS%20v3.1-orange.svg)](#)
 
 > **VulnFollowUp** is an internal, defensive platform for tracking, evaluating, and prioritizing technological vulnerabilities and ICT third-party provider risks. Developed as part of the 2nd Year Higher Technical Certificate in Multiplatform Application Development (CFGS DAM) at Nebrija FP.
 
@@ -14,7 +14,7 @@ In compliance with **Regulation (EU) 2022/2554 (DORA)** on digital operational r
 
 **VulnFollowUp** provides:
 - Centralized tracking of technical assets and ICT providers.
-- Standardized vulnerability evaluation using **CVSS Base v3.1 / v4.0** metrics.
+- Standardized vulnerability evaluation using **CVSS Base v3.1** metrics (validated server-side: vector, score and severity must match).
 - End-to-end remediation lifecycle: `ABIERTA` $\rightarrow$ `PENDIENTE DE REMEDIACIÓN` $\rightarrow$ `RESUELTA` $\rightarrow$ `CERRADA`.
 - Provider risk assessments and critical vulnerability reports.
 - Real-time client dashboard and cross-platform access (Desktop/Web & Android Mobile App).
@@ -31,11 +31,11 @@ The solution follows a multi-tier, client-server architecture powered by a unifi
 ┌─────────────────────────┐
 │       Android App       │ (PMDM - Mobile Tracking & Offline Cache)
 └───────────┬─────────────┘
-            │  HTTP/JSON
+            │  HTTPS/JSON
 ┌───────────┴─────────────┐
 │ Desktop / SPA Web App   │ (DI - Admin & Analyst Management Dashboard)
 └───────────┬─────────────┘
-            │  HTTP/JSON
+            │  HTTPS/JSON
             ▼
 ┌─────────────────────────┐
 │     VulnFollowUp API    │ (PSP + AD + SGE - Business Logic, Auth, Concurrency, DORA)
@@ -49,7 +49,7 @@ The solution follows a multi-tier, client-server architecture powered by a unifi
         │ JPA / JDBC
         ▼
 ┌─────────────────────────┐
-│   Relational Database   │ (MySQL / PostgreSQL / H2)
+│   Relational Database   │ (PostgreSQL; H2 only for automated tests)
 └─────────────────────────┘
 ```
 
@@ -60,17 +60,22 @@ The solution follows a multi-tier, client-server architecture powered by a unifi
 ```text
 vulnfollowup/
 ├── backend/            # REST API service, concurrency & ICT provider logic (PSP + AD + SGE)
+│   ├── scripts/        # generate-cert.sh / generate-cert.ps1 (local HTTPS certificate)
+│   └── tests/          # Postman collection + environment (Newman compatible)
 ├── desktop-client/     # Desktop / SPA Web client (DI)
 ├── android-app/        # Mobile application (PMDM)
 ├── database/           # Relational schema DDL, initial seed scripts & queries
 ├── data/               # Initial JSON/CSV datasets (assets, vulnerabilities, providers)
 ├── docs/
-│   ├── api/            # REST API documentation and Postman/OpenAPI specs (EN)
+│   ├── api/            # REST API contract
+│   ├── casos_de_uso.md # Use-case specification + sequence/activity diagrams
+│   ├── ui/             # Mobile wireframes (static export of the Figma design)
 │   ├── english/        # Technical bilingual glossary, executive summary & video script
 │   ├── ipe/            # Lean Canvas, financial budget, Gantt & meeting minutes
 │   ├── sge/            # ICT Provider BPMN workflow diagram & business rules
 │   ├── digitalizacion/ # Digital transformation analysis & data flow diagrams
 │   └── sostenibilidad/ # Sustainability audit (SDGs), efficiency benchmarks & best practices
+├── .env.example        # Template for local configuration (copy to .env, never commit .env)
 ├── README.md           # Master documentation (EN)
 └── .gitignore          # Version control ignore definitions
 ```
@@ -92,48 +97,108 @@ The platform enforces three distinct user profiles:
 ## 5. Getting Started & Installation
 
 ### Prerequisites
-- **Java JDK**: 17 or 21+
-- **Node.js**: v18+ (for Web/Desktop client)
-- **Android Studio**: Iguana / Jellyfish or newer (Android SDK 34+)
-- **Database**: MySQL 8.0 / PostgreSQL 15+ / Embedded H2
+- **Java JDK 21** (`java -version`; `keytool` ships with the JDK)
+- **Maven**: not required, the project includes the Maven Wrapper (`mvnw`)
+- **PostgreSQL 15+** (tested on 16) with `psql`
+- **Node.js 18+** (web client) and **Android Studio** (mobile client)
+- **Postman** (or Newman) to run the API tests
 
 ### Step 1: Clone the repository
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/alex060/vulnfollowup.git
 cd vulnfollowup
 ```
 
-### Step 2: Database Setup
-1. Navigate to `database/`.
-2. Run `schema.sql` followed by `data_initial.sql`.
+### Step 2: Database setup (PostgreSQL)
+```bash
+psql -U postgres -c "CREATE DATABASE vulnfollowup_db;"
+psql -U postgres -d vulnfollowup_db -v ON_ERROR_STOP=1 -f database/schema.sql
+psql -U postgres -d vulnfollowup_db -v ON_ERROR_STOP=1 -f database/seed_data.sql
+```
+`schema.sql` creates the tables; `seed_data.sql` loads synthetic data (3 users, 4 providers, 8 assets, 8 vulnerabilities).
+To start again from scratch, drop and recreate the database and run both scripts again.
 
-### Step 3: Launch Backend
+### Step 3: Configure credentials (no secrets are stored in the repository)
+```bash
+cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
+```
+Edit `.env` and set at least `DB_PASSWORD`, `JWT_SECRET` (32+ characters) and `SSL_KEYSTORE_PASSWORD`.
+`.env` is git-ignored. The backend reads it automatically from `backend/` or from the repository root.
+
+### Step 4: Create the local SSL certificate (HTTPS)
+The API runs over HTTPS with a self-signed certificate that is generated locally and never committed (`backend/certs/` is git-ignored).
 ```bash
 cd backend
-./mvnw spring-boot:run
+./scripts/generate-cert.sh                 # Linux / macOS / Git Bash
+# Windows PowerShell:  .\scripts\generate-cert.ps1
 ```
-*API default base URL: `http://localhost:8080/api`*
-
-### Step 4: Launch Frontend Client
+It uses the password from `SSL_KEYSTORE_PASSWORD` in `.env` and creates `certs/vulnfollowup.p12` (server keystore) and
+`certs/vulnfollowup.crt` (public certificate). Equivalent manual command:
 ```bash
-cd ../desktop-client
-npm install
-npm run dev
+keytool -genkeypair -alias vulnfollowup -keyalg RSA -keysize 2048 -validity 365 -storetype PKCS12 \
+  -keystore certs/vulnfollowup.p12 -storepass <password> -keypass <password> \
+  -dname "CN=localhost, OU=DAM2, O=VulnFollowUp, C=ES" -ext "SAN=dns:localhost,ip:127.0.0.1"
 ```
 
-### Step 5: Android App Setup
-1. Open `android-app/` in Android Studio.
-2. Sync Gradle dependencies.
-3. Update API base URL in configuration to point to backend host IP.
-4. Run on Android Emulator or physical device.
+### Step 5: Launch the backend
+```bash
+cd backend
+./mvnw spring-boot:run          # Windows: .\mvnw.cmd spring-boot:run
+```
+Check it: <https://localhost:8443/api/health> (the browser warns about the self-signed certificate; accept it).
+```bash
+curl -k https://localhost:8443/api/health
+```
+
+### Step 6: Run the tests
+**Unit/integration tests (JUnit, in-memory H2, no PostgreSQL needed):**
+```bash
+cd backend
+./mvnw test                     # Windows: .\mvnw.cmd test
+```
+**API tests (Postman collection, with the backend running):** see [`backend/tests/README.md`](backend/tests/README.md).
+```bash
+cd backend
+newman run tests/VulnFollowUp.postman_collection.json -e tests/VulnFollowUp.local.postman_environment.json --insecure
+```
+Sample users are listed in section 4 (`admin`, `analyst`, `viewer`).
+
+### Step 7: Launch the web client
+```bash
+cd desktop-client
+npm install
+npm run dev                     # http://localhost:5173 (proxies /api to https://localhost:8443)
+```
+
+### Step 8: Android app setup
+1. Open `android-app/` in Android Studio and sync Gradle.
+2. In the emulator the host computer is `10.0.2.2`, so the API is `https://10.0.2.2:8443/api/`.
+3. The certificate is self-signed: install `backend/certs/vulnfollowup.crt` as trusted for development builds.
+4. Run on an emulator or a physical device.
+
+### Optional: full demo with Docker
+```bash
+cp .env.example .env            # set DB_PASSWORD and JWT_SECRET
+docker compose up --build -d    # web: http://localhost:8088
+```
+In this mode the backend runs on plain HTTP inside the private Docker network (`SSL_ENABLED=false`); HTTPS applies to the local run above.
+
+---
+
+## UI/UX Design & Prototypes
+
+- **Figma (public, read-only):** _TODO: paste the public view-only link of the Figma file here before the deadline (instructions in `docs/ui/README.md`)._
+- **Static export of the mobile wireframes:** [`docs/ui/wireframes_moviles.pdf`](docs/ui/wireframes_moviles.pdf) and `docs/ui/*.png`.
 
 ---
 
 ## 6. Team Members & Contributions
 
-- **Member 1**: [Name / GitHub Profile] - *Role / Modules*
-- **Member 2**: [Name / GitHub Profile] - *Role / Modules*
-- **Member 3**: [Name / GitHub Profile] - *Role / Modules*
+Tasks are split as "leads / reviews / demonstrates" (see `docs/equipo/TABLERO_COMPARTIDO.md`).
+
+- **Alex** ([@alex060](https://github.com/alex060)) - Scope and API contract (T01), login and permissions (T04), CVSS validation (T07), concurrency protection (T10), web forms (T13), Android changes and cache (T16).
+- **Adri** ([@adrilop](https://github.com/adrilop)) - Project setup (T02), assets API (T05), JSON import with rollback (T08), async CSV report (T11), web dashboard (T14), distribution (T17).
+- **Pablo** - Database and seed data (T03), vulnerabilities API (T06), remediation and audit (T09), providers (T12), Android login and lists (T15), integrated tests (T18).
 
 ---
 

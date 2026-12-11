@@ -16,7 +16,7 @@
 | Infraestructura | API HTTPS en el puerto **8443**, certificado autofirmado PKCS12 generado con `keytool` (`backend/scripts/generate-cert.*`); PostgreSQL en 5432; web de desarrollo en 5173 | README |
 | Cliente web | React 19.3 + Vite 8.3 + TypeScript 6.0 (Node 18+) | `desktop-client/package.json` |
 | Cliente Android | Kotlin 2.2.10, Android Gradle Plugin 9.5.1, `minSdk` 26, `targetSdk` 37 | `android-app/` |
-| Pruebas | JUnit 5 + MockMvc (37 tests verificados; 45 con los 8 de proveedores T12), Postman colección de 59 peticiones; Newman **[COMPLETAR versión instalada]** | `backend/src/test`, `backend/tests` |
+| Pruebas | JUnit 5 + MockMvc (37 tests verificados; 45 con los 8 de proveedores T12), Postman colección de 59 peticiones; Newman (CLI de Postman) para ejecutarla por consola | `backend/src/test`, `backend/tests` |
 | Contenedores (opcional) | Docker Compose: postgres:16 + backend + web (nginx) | `docker-compose.yml` |
 
 ## 2. Arquitectura y datos
@@ -40,7 +40,7 @@ Recurso compartido: **el estado de una vulnerabilidad** (varios analistas pueden
 - Mecanismo: **bloqueo optimista** con `@Version` (JPA) más comprobación explícita de `versionActual` en `RemediationService.changeStatus`, dentro de una transacción `@Transactional`. Quien guarda primero gana; el segundo recibe `409 Conflict` y no deja estado, comentario ni auditoría.
 - Por qué optimista y no `synchronized`/`ReentrantLock`: el backend puede tener varias instancias y el conflicto debe resolverse en la base de datos, no en la memoria de un solo proceso; además no bloquea a los usuarios que leen.
 - Evidencia: `ConcurrencyControllerTests` (2 tests). El primero demuestra el fallo **sin** protección (con SQL que ignora la versión, uno de los dos cambios se pisa); el segundo lanza dos peticiones simultáneas forzadas con `CyclicBarrier` y comprueba que resultan `200` y `409`, versión 1, 1 comentario y 1 evento de auditoría, y que el perdedor puede reintentar con la versión nueva.
-- Limitaciones conocidas: `/assessment` no lleva versión (gana la última); altas simultáneas con el mismo id o primera valoración CVSS concurrente terminan en error de clave única (500) en vez de 409. **[COMPLETAR: decidid si lo corregís o lo dejáis documentado]**
+- Limitaciones conocidas: `/assessment` no lleva versión (gana la última); altas simultáneas con el mismo id o primera valoración CVSS concurrente terminan en error de clave única (500) en vez de 409. Se dejan documentadas y sin corregir en este hito; se abordarán en la entrega final.
 
 ### 3.3 HTTPS
 Certificado local autofirmado PKCS12 (`keytool`, RSA 2048, SAN `localhost` y `127.0.0.1`), configurado con `server.ssl.*` en el puerto 8443. El keystore no se versiona (`backend/certs/` está en `.gitignore`). Los clientes de prueba aceptan el certificado de forma explícita (Postman sin verificación SSL o con el `.crt` como CA; Newman `--insecure`).
@@ -79,11 +79,11 @@ Wireframes de las pantallas móviles (boceto; export estático en `docs/ui/`). *
 ## 7. Estado de los módulos transversales
 | Módulo | Estado real hoy | Qué falta |
 | --- | --- | --- |
-| IPE | Solo README descriptivo en `docs/ipe/` | Lean Canvas, presupuesto, Gantt, actas **[COMPLETAR]** |
-| SGE | Solo README en `docs/sge/` | BPMN de proveedores y reglas de negocio **[COMPLETAR]** |
-| Digitalización | Solo README en `docs/digitalizacion/` | Análisis y flujos de datos **[COMPLETAR]** |
-| Sostenibilidad | Solo README en `docs/sostenibilidad/` | Auditoría ODS y buenas prácticas **[COMPLETAR]** |
-| Inglés | README principal y de pruebas en inglés | Glosario, resumen ejecutivo y guion de vídeo **[COMPLETAR]** |
+| IPE | Borradores en `docs/ipe/`: Lean Canvas, SWOT/competencia, presupuesto y plan de trabajo | Cifras reales del presupuesto, actas de reunión y portfolios (los completa el equipo) |
+| SGE | BPMN del proceso de proveedores, reglas de negocio y regla de riesgo en `docs/sge/` | Revisión por Pablo y validación del criterio de riesgo |
+| Digitalización | Diagrama de flujo de datos e informe borrador en `docs/digitalizacion/` | Revisar y completar el análisis con datos reales |
+| Sostenibilidad | Decálogo de buenas prácticas y plan de medición en `docs/sostenibilidad/` | Mediciones reales (aún no hay cifras) y auditoría ODS |
+| Inglés | README principal y de pruebas, glosario, resumen ejecutivo y guion de vídeo en `docs/english/` | Revisar el guion y grabar el vídeo en la entrega final |
 
 ## 8. Declaración de uso de IA
 Cada miembro declara aquí su uso de IA. Se incluye la de Alex (a revisar por él) y quedan los huecos de Adri y Pablo.

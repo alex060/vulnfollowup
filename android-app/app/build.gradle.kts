@@ -17,6 +17,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        val useAdbReverse = providers.gradleProperty("useAdbReverse").orNull == "true"
+        val apiHost = if (useAdbReverse) "localhost" else "10.0.2.2"
+        buildConfigField("String", "API_BASE_URL", "\"http://$apiHost:8080\"")
     }
 
     buildTypes {
@@ -33,6 +36,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

@@ -181,7 +181,7 @@ npm run dev                     # http://localhost:5173 (proxies /api to https:/
    .\mvnw.cmd spring-boot:run
    ```
 
-4. Start the app in the emulator and sign in with a sample account. The main HTTPS instructions above still apply to Postman and the web client.
+4. Start the app in the emulator and sign in with a sample account. If the emulator cannot reach `10.0.2.2`, follow the [ADB connection steps](android-app/README.md). The main HTTPS instructions above still apply to Postman and the web client.
 
 ### Docker
 

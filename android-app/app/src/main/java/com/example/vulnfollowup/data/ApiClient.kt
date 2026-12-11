@@ -1,5 +1,6 @@
 package com.example.vulnfollowup.data
 
+import com.example.vulnfollowup.BuildConfig
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -33,7 +34,7 @@ object ApiClient {
      * En un movil fisico, cambialo por la IP del PC (por ejemplo http://192.168.1.20:8080).
      * Cuando el backend use HTTPS (T02/SSL), cambia el esquema a https y el puerto.
      */
-    var baseUrl: String = "http://10.0.2.2:8080"
+    var baseUrl: String = BuildConfig.API_BASE_URL
 
     fun login(username: String, password: String): ApiResult<Session> {
         val body = JSONObject().put("username", username).put("password", password).toString()

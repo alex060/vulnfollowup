@@ -61,6 +61,7 @@ coverage/
 
 # Android (PMDM)
 local.properties
+.kotlin/
 .cxx/
 *.apk
 *.aab

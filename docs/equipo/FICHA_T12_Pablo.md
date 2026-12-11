@@ -7,7 +7,7 @@
   2. Regla de riesgo escrita en `docs/sge/provider_business_rules.md` (condiciones con **Y**, "Revisión pendiente" aparte, se calcula en cada consulta).
   3. `ProviderController` (`GET/POST/PATCH /api/providers`, `GET /api/providers/{id}`, `GET /api/providers/{id}/report`), `ProviderService`, DTOs `Provider*` y consultas `findPendingByProvider` / `findByProviderIdAndStatusOrderByIdAsc`.
   4. Permisos en `SecurityConfig` (ya existentes): lectura para los tres roles, escritura solo ADMIN. Altas y ediciones auditadas (`PROVIDER`).
-  5. `ProviderControllerTests` (5 pruebas).
+  5. `ProviderControllerTests` (6 pruebas: alta/edición y consulta, permisos ANALYST/VIEWER, validaciones, informe sin duplicar vulnerabilidades compartidas, resolver quita el riesgo y proveedor sin activos o con revisión vencida).
   6. Contrato actualizado en `docs/api/README.md`.
 * **Comprobación normal y de error:**
   - Normal: ADMIN crea HostingSur (`201`), lo vincula a activos y abre el informe: `enRiesgo=true` si hay una crítica abierta.

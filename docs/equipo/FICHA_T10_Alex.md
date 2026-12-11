@@ -25,5 +25,5 @@
 * **Aportación de revisión (pendiente de Pablo):** repetir la prueba protegida y probar a quitar `@Version` (o la comprobación) para ver qué falla; comprobar que el `409` no deja comentario ni auditoría.
 * **Evidencia:** `ConcurrencyControllerTests.java` y `GlobalExceptionHandler.java`. Ejecutado `.\mvnw.cmd test` el 2026-12-11: `Tests run: 37, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (`ConcurrencyControllerTests` 2/2 OK). La prueba sin protección imprime en consola: `[T10 sin proteccion] responsable=Alex, fechaObjetivo=2026-12-15, version=1 -> se ha perdido el cambio de Adri`.
 * **Demostración (pendiente de Adri):** ejecuta las dos pruebas siguiendo estas instrucciones y explica con sus palabras qué se perdía, qué hace la barrera y por qué el segundo recibe 409.
-* **Tiempo real:** pendiente de anotar.
+* **Tiempo real:** aprox. 60 min (estimado por Alex).
 * **Estado y siguiente paso:** Entregada por Alex con la suite completa en verde (pendiente de revisión de Pablo y de demostración de Adri). Siguiente: T13 (web) puede mostrar el mensaje del `409` y ofrecer «Actualizar».

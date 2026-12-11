@@ -18,7 +18,7 @@ Marcad con `[x]` lo que hagáis. Una revisión o demo solo cuenta si la hace la 
 - [ ] **T09:** anotar su tiempo real y quitar el "pendiente de ejecutar" (la suite completa ya pasó).
 - [ ] **Demostrar** T05 (activos), T11 (informe en segundo plano), T07 y T13 (esta última es de la entrega final).
 - [ ] **T15 (esqueleto Android, ya subido a `main`):** abrir `android-app/` en Android Studio, sincronizar Gradle y comprobar que compila y que el login funciona (ver `android-app/README.md`).
-- [ ] **Memoria común** (coordina): ya hay un PDF borrador con diagramas (`docs/memoria/Memoria_DAM2_vulnfollowup_BORRADOR.pdf`). Completar los huecos [COMPLETAR] de `MEMORIA_BORRADOR.md`, volver a exportar y recoger las declaraciones de IA de Adri y Pablo.
+- [ ] **Memoria común** (coordina): revisar `docs/memoria/MEMORIA_HITO.md` y el PDF `docs/memoria/Memoria_DAM2_VulnFollowUp.pdf` antes de incluirlo en la entrega.
 - [ ] **IPE:** revisar `docs/ipe/` (Lean Canvas, DAFO, presupuesto, plan) y rellenar los huecos [COMPLETAR]; escribir las actas y el `portfolios.md` (no se pueden generar a posteriori).
 
 ## Adri

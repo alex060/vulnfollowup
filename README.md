@@ -172,16 +172,20 @@ npm run dev                     # http://localhost:5173 (proxies /api to https:/
 
 ### Step 8: Android app setup
 1. Open `android-app/` in Android Studio and sync Gradle.
-2. In the emulator the host computer is `10.0.2.2`, so the API is `https://10.0.2.2:8443/api/`.
-3. The certificate is self-signed: install `backend/certs/vulnfollowup.crt` as trusted for development builds.
-4. Run on an emulator or a physical device.
+2. The current Android login uses `http://10.0.2.2:8080`. The address `10.0.2.2` points from the emulator to your computer.
+3. For this local emulator check, open a separate PowerShell terminal in `backend/` and run:
 
-### Optional: full demo with Docker
-```bash
-cp .env.example .env            # set DB_PASSWORD and JWT_SECRET
-docker compose up --build -d    # web: http://localhost:8088
-```
-In this mode the backend runs on plain HTTP inside the private Docker network (`SSL_ENABLED=false`); HTTPS applies to the local run above.
+   ```powershell
+   $env:SSL_ENABLED = "false"
+   $env:SERVER_PORT = "8080"
+   .\mvnw.cmd spring-boot:run
+   ```
+
+4. Start the app in the emulator and sign in with a sample account. The main HTTPS instructions above still apply to Postman and the web client.
+
+### Docker
+
+The milestone uses the local setup described above. Docker Compose is pending.
 
 ### Try a basic flow by hand (Postman)
 
@@ -224,6 +228,7 @@ The Spanish step-by-step guide explains the requirements, implementation order, 
 - [Editable guide (Markdown)](docs/GUIA_REALIZACION_VULNFOLLOWUP.md)
 - [Shared task board](docs/equipo/TABLERO_COMPARTIDO.md)
 - [Shared knowledge checklist](docs/equipo/CONOCIMIENTO.md)
+- [Milestone report (PDF)](docs/memoria/Memoria_DAM2_VulnFollowUp.pdf)
 
 Start by reading sections 1-4 together. Each technical task has a rotating lead, reviewer, and demonstrator. The task board and knowledge checklist start as pending; they describe planned work, not completed implementation.
 

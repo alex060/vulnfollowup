@@ -84,6 +84,8 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 
 ![ConcurrencyControllerTests (T10): 2 tests](../evidencias/PABLO_03_T10_concurrencia_2_tests.png)
 
+![Comprobación de Pablo al quitar temporalmente @Version: falló la preparación de la prueba](../evidencias/PABLO_04_T10_sin_version_falla.png)
+
 ![Health check por HTTPS con PostgreSQL (19:26)](../evidencias/PABLO_05_health_https.png)
 
 ![Revisión de T08: lote inválido con rollback y lote de 20 (19:29)](../evidencias/PABLO_06_T08_revision.png)
@@ -103,7 +105,13 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 Estas son las comprobaciones previstas para la demo y revisión de Adri. Registraremos lo que salga cuando las ejecute él.
 
 ## 6. UI/UX
-El cliente web ya permite entrar con usuario y contraseña. Envía los datos a `POST /api/auth/login`, muestra el usuario y el rol al entrar y avisa si las credenciales fallan. Queda incorporar las capturas del formulario y de la sesión iniciada.
+El cliente web envía el usuario y la contraseña a `POST /api/auth/login`. En las capturas se ve el formulario, el aviso tras recibir un `401` y la sesión iniciada como ANALYST tras recibir un `200`.
+
+![Web: formulario de inicio de sesión](../evidencias/WEB_01_login.png)
+
+![Web: aviso con contraseña incorrecta, HTTP 401](../evidencias/WEB_02_login_invalido.png)
+
+![Web: sesión iniciada con el rol ANALYST, HTTP 200](../evidencias/WEB_03_sesion.png)
 
 Los bocetos de Android muestran cómo se pasa del login a la lista, los filtros, el detalle y el cambio de estado. La carpeta `docs/ui/` incluye la correspondencia con los endpoints y las exportaciones. [Figma en modo lectura](https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes).
 
@@ -112,17 +120,35 @@ Los bocetos de Android muestran cómo se pasa del login a la lista, los filtros,
 ## 7. Estado de los módulos transversales
 | Módulo | Estado real hoy | Qué falta |
 | --- | --- | --- |
-| IPE | Borradores en `docs/ipe/`: Lean Canvas, SWOT/competencia, presupuesto y plan de trabajo | Cifras reales del presupuesto, actas de reunión y portfolios (los completa el equipo) |
+| IPE | Avance en `docs/ipe/`: Lean Canvas, SWOT/competencia, presupuesto y plan de trabajo | Cifras reales del presupuesto, actas de reunión y portfolios (los completa el equipo) |
 | SGE | BPMN del proceso de proveedores, reglas de negocio y regla de riesgo en `docs/sge/` | Revisión por Pablo y validación del criterio de riesgo |
-| Digitalización | Diagrama de flujo de datos e informe borrador en `docs/digitalizacion/` | Revisar y completar el análisis con datos reales |
+| Digitalización | Diagrama de flujo de datos y avance del informe en `docs/digitalizacion/` | Revisar y completar el análisis con datos reales |
 | Sostenibilidad | Informe, decálogo y plan de medición en `docs/sostenibilidad/` | Ejecutar las mediciones del plan y anotar los datos observados |
 | Inglés | README técnico en inglés, glosario, resumen ejecutivo y guion del vídeo en `docs/english/` | Revisar el guion y grabar el vídeo para la fase final |
 
 ## 8. Declaración de uso de IA
 Cada integrante indica qué hizo con ayuda de IA y qué comprobó personalmente.
 
-**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y los borradores de los módulos transversales. Integré en mi rama los cambios de Adri y Pablo y corregí un fallo de un test existente tras esa integración. La suite completa la ejecuté yo en mi equipo (`.\mvnw.cmd test`, 43 de 43 correctos). Los commits llevan a Claude como coautor. Los resultados de tests y los commits de esta memoria son de mis ejecuciones en mi equipo, y me preparo para explicar en la defensa lo que hace el control de concurrencia de T10 (`@Version`, el 409 y por qué el segundo usuario no pisa el cambio del primero).
+**Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y la documentación inicial de los módulos transversales. Integré en mi rama los cambios de Adri y Pablo y corregí un fallo de un test existente tras esa integración. La suite completa la ejecuté yo en mi equipo (`.\mvnw.cmd test`, 43 de 43 correctos). Los commits llevan a Claude como coautor. Los resultados de tests y los commits de esta memoria son de mis ejecuciones en mi equipo, y me preparo para explicar en la defensa lo que hace el control de concurrencia de T10 (`@Version`, el 409 y por qué el segundo usuario no pisa el cambio del primero).
 
-**Adri (borrador para confirmar).** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos personales de T09 y T10, la revisión de T12 y el tiempo real de T11 se anotarán cuando pueda confirmarlos.
+**Adri.** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos personales de T09 y T10, la revisión de T12 y el tiempo real de T11 quedan por confirmar.
 
-**Pablo.** He usado Claude (Anthropic) para orientarme y para entender todo con mayor facilidad. También me ayudó con scripts para probar la app, con la redacción de mis apartados y con borradores de código y pruebas (detalle en `docs/memoria/DECLARACION_USO_IA_borrador.md`); las pruebas, revisiones y demos de esta entrega las ejecuté yo.
+**Pablo.** He usado Claude (Anthropic) para orientarme y para entender todo con mayor facilidad. También me ayudó con scripts para probar la app, con la redacción de mis apartados y con las primeras versiones del código y las pruebas. Las pruebas, revisiones y demos de esta entrega las ejecuté yo.
+
+## Anexo. Resultado de cada petición de Newman
+
+Las imágenes de este anexo se han generado con los nombres de las peticiones y los códigos HTTP del informe real de Newman. Incluyen las 71 peticiones, también las que esperaban rechazos como 400, 401, 403, 404 o 409. Son extractos del informe de ejecución.
+
+![Newman: acceso y roles](../evidencias/NEWMAN_HITO_01.png)
+
+![Newman: activos](../evidencias/NEWMAN_HITO_02.png)
+
+![Newman: vulnerabilidades, CVSS y filtros](../evidencias/NEWMAN_HITO_03.png)
+
+![Newman: remediación, evidencia y auditoría](../evidencias/NEWMAN_HITO_04.png)
+
+![Newman: importación con rollback](../evidencias/NEWMAN_HITO_05.png)
+
+![Newman: proveedores](../evidencias/NEWMAN_HITO_06.png)
+
+![Newman: informes en segundo plano](../evidencias/NEWMAN_HITO_07.png)

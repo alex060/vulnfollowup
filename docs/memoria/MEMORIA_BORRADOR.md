@@ -125,4 +125,4 @@ Cada integrante indica qué hizo con ayuda de IA y qué comprobó personalmente.
 
 **Adri (borrador para confirmar).** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos personales de T09 y T10, la revisión de T12 y el tiempo real de T11 se anotarán cuando pueda confirmarlos.
 
-**Pablo.** **[COMPLETAR]**
+**Pablo.** He usado Claude (Anthropic) para orientarme y para entender todo con mayor facilidad. También me ayudó con scripts para probar la app, con la redacción de mis apartados y con borradores de código y pruebas (detalle en `docs/memoria/DECLARACION_USO_IA_borrador.md`); las pruebas, revisiones y demos de esta entrega las ejecuté yo.

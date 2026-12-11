@@ -15,9 +15,10 @@ La he usado para **orientarme y para entender todo con mayor facilidad**: saber 
 | Parte | Uso de la IA | Qué hizo Pablo |
 | :--- | :--- | :--- |
 | T12 Proveedores (`ProviderController`, `ProviderService`, DTOs, `ProviderControllerTests`, `docs/sge/`) | Borrador del código, de las pruebas y de la regla de riesgo | Ejecuté `ProviderControllerTests` (6 de 6 en verde) y corregí en la ficha que son 6 pruebas y no 5. |
-| T15 Android (login) | Borrador del cliente HTTP y de la pantalla de login | No lo he probado yo en el emulador. |
+| T15 Android (login) | Borrador del cliente HTTP y de la pantalla de login | Lo abrí en Android Studio el 11/12/2026: compila y el login funciona (sin captura). |
 | T18 Pruebas (colección Postman y plan P01-P16) | Generación de la colección a partir de los endpoints reales | No he ejecutado yo la colección completa de Postman; la ejecutó Adri. |
 | Memoria (casos de uso y diagramas T03, T06, T09, T12) | Redacción y diagramas Mermaid a partir del código del repositorio | Las evidencias de ejecución de mi parte (capturas, horas y resultados) son de mis ejecuciones. |
+| IPE (presupuesto, DAFO, forma jurídica, portfolio) y actualización de fichas, tablero y plan de pruebas | Redacción, búsqueda de los precios de la competencia y cálculo del presupuesto | Las horas salen de las fichas; las horas estimadas y la tarifa son hipótesis que tengo que confirmar; las actas no se han generado |
 | Revisiones y demos de otras tareas (T05, T07, T08, T10, T11) | Preparación de scripts de `curl`, borrador de la explicación de T07 y ayuda para redactar mis aportaciones en las fichas | Hice yo las ejecuciones y las capturas, tal como se indica más abajo. |
 
 ## Qué se comprobó
@@ -31,6 +32,7 @@ Todo lo siguiente lo ejecuté yo en mi equipo el 11/12/2026 y las capturas está
 - T08 (revisión): importé el lote inválido (`400`, no se guarda nada) y luego el de 20 registros (`201`) (19:29).
 - T05 (demo): creé, listé y desactivé un activo; probé el duplicado (`409`) y un VIEWER (`403`) (19:37).
 - T11 (demo): pedí un informe como ADMIN, pasó a `COMPLETED` con 26 filas, descargué el CSV y un VIEWER recibió `403` (19:35).
+- T15 (Android): abrí `android-app/` en Android Studio; compila y el login funciona (sin captura).
 
 ## Qué no he comprobado
 

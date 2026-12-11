@@ -28,7 +28,7 @@ Para ejecutar el generador hace falta un JDK. Los archivos se guardan por defect
 
 Si se corta el backend de golpe, un trabajo puede quedar en `PENDING` o `RUNNING`. La cola vive en memoria y se puede pedir otro informe al arrancar.
 
-La implementación y la documentación inicial se prepararon con ayuda de Codex. La explicación y la demo del equipo quedan pendientes.
+La implementación y la documentación inicial se prepararon con ayuda de Codex. La demo de Pablo está registrada más abajo; quedan pendientes la revisión de Alex y la explicación del equipo.
 
 
 ## Demostración de Pablo (11/12/2026, 19:35)

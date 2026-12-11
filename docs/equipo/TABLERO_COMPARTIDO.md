@@ -1,6 +1,6 @@
 # Tablero compartido de Alex, Adri y Pablo
 
-Este es el reparto inicial propuesto, no un registro de trabajo ya realizado. Todo empieza en **Pendiente**. Cambiad responsables si las horas reales quedan desequilibradas, manteniendo una revisión y una demostración por alguien distinto del autor.
+Reparto de tareas y estado a 11/12/2026 (21:45), según lo que consta en cada ficha. Cambiad responsables si las horas reales quedan desequilibradas, manteniendo una revisión y una demostración por alguien distinto del autor.
 
 **Lleva:** construye y explica. **Revisa:** comprueba y aporta una prueba, corrección o mejora. **Demuestra:** ejecuta y explica sin que el autor le dicte los pasos. Todos tienen que entender el objetivo, el recorrido de datos y las pruebas.
 
@@ -12,22 +12,22 @@ Estados sugeridos: Pendiente > En curso > En revisión > Por explicar > Terminad
 | --- | --- | --- | --- | --- | --- |
 | T01. Alcance, tecnologías y contrato inicial | Alex | Adri | Pablo | Leer el enunciado juntos | Entregada y revisada |
 | T02. Proyectos y arranque | Adri | Pablo | Alex | T01 | Entregada por Adri (en revisión) |
-| T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada |
+| T03. Tablas y datos de prueba | Pablo | Alex | Adri | T01-T02 | Revisada por Alex; demostración pendiente de Adri |
 | T04. Login y permisos | Alex | Pablo | Adri | T03 | Entregada por Alex (en revisión) |
-| T05. API de activos | Adri | Alex | Pablo | T03-T04 | Revisada |
-| T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Revisada por Adri |
-| T07. Validación CVSS | Alex | Adri | Pablo | T06 | Revisada por Adri |
-| T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Entregada por Adri (en revisión) |
-| T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Entregada por Pablo (en revisión) |
-| T10. Concurrencia y protección | Alex | Pablo | Adri | T09 | Entregada por Alex (suite 37/37 OK; pendiente de revisión de Pablo y demo de Adri) |
-| T11. Tarea y proceso de informe | Adri | Alex | Pablo | Consulta de pendientes y permisos | Implementada y probada en local. Pendiente de revisión y demo. |
-| T12. Proveedores, regla e informe | Pablo | Adri | Alex | Modelo T03 y API básica T04-T06 | Entregada por Pablo (pendiente de revisión de Adri y demo de Alex) |
+| T05. API de activos | Adri | Alex | Pablo | T03-T04 | Revisada por Alex y demostrada por Pablo (11/12, 19:37) |
+| T06. API de vulnerabilidades y relaciones | Pablo | Adri | Alex | T05 | Entregada por Pablo (7/7 tests; Adri los ejecutó el 09/12). Pendiente: aportación de revisión de Adri y demo de Alex |
+| T07. Validación CVSS | Alex | Adri | Pablo | T06 | Entregada por Alex; demo de Pablo hecha (11/12, sin ejecutar él `CvssValidatorTests`). Pendiente: aportación de revisión de Adri |
+| T08. Importación y rollback | Adri | Pablo | Alex | T03, T06-T07 | Entregada por Adri; revisada por Pablo (11/12, 19:29). Pendiente: demo de Alex |
+| T09. Remediación y auditoría | Pablo | Alex | Adri | T06-T07 | Entregada por Pablo (suite 43/43) y demostrada por Adri (11/12). Pendiente: revisión de Alex |
+| T10. Concurrencia y protección | Alex | Pablo | Adri | T09 | Entregada por Alex (suite 43/43 OK); revisada por Pablo (11/12, 18:44) y demostrada por Adri (11/12) |
+| T11. Tarea y proceso de informe | Adri | Alex | Pablo | Consulta de pendientes y permisos | Implementada y probada en local; demo de Pablo hecha (11/12, 19:35, sin probar el caso FAILED). Pendiente: revisión de Alex |
+| T12. Proveedores, regla e informe | Pablo | Adri | Alex | Modelo T03 y API básica T04-T06 | Entregada por Pablo y revisada por Adri (11/12). Pendiente: demo de Alex |
 | T13. Web: login, formularios y detalle | Alex | Adri | Pablo | Contrato T04-T09; bocetos antes | Pendiente |
 | T14. Web: filtros, dashboard y exportación | Adri | Pablo | Alex | Consultas API y T13 | Pendiente |
-| T15. Android: login, lista, filtros y detalle | Pablo | Alex | Adri | Contrato T04-T07; conexión mínima tras T06 | En curso: esqueleto con login contra la API entregado; faltan lista, filtros y detalle |
+| T15. Android: login, lista, filtros y detalle | Pablo | Alex | Adri | Contrato T04-T07; conexión mínima tras T06 | En curso: esqueleto con login contra la API entregado y probado por Pablo (compila y el login funciona, 11/12); faltan lista, filtros y detalle |
 | T16. Android: cambios y caché | Alex | Pablo | Adri | T09, T15 y control de versión | Pendiente |
 | T17. Distribución web y APK | Adri | Alex | Pablo | T13-T16 | Pendiente |
-| T18. Pruebas integradas | Pablo | Adri | Alex | Repetir pruebas desde cada tarea; cierre tras T17 | Pendiente |
+| T18. Pruebas integradas | Pablo | Adri | Alex | Repetir pruebas desde cada tarea; cierre tras T17 | En curso: plan P01-P16 en `docs/pruebas/` y colección Postman (Newman: 71 peticiones, 0 fallos, 11/12); P13-P16 no ejecutables hasta T13-T17 |
 
 Cada persona lidera seis tareas, revisa seis y demuestra seis. La cantidad de tareas no mide su dificultad: anotad horas y ajustad. Una primera lectura real desde web y móvil se hace tras T06 para detectar problemas pronto, sin esperar a terminar todas las pantallas.
 
@@ -35,12 +35,12 @@ Cada persona lidera seis tareas, revisa seis y demuestra seis. La cantidad de ta
 
 | Trabajo | Lleva | Revisa | Demuestra o defiende | Estado |
 | --- | --- | --- | --- | --- |
-| Inglés escrito: README, API, glosario y resumen | Alex | Adri | Pablo | Pendiente |
-| Inglés oral: vídeo, guion y defensa | Adri | Pablo | Alex | Pendiente |
-| IPE: negocio, costes, plan y actas | Pablo | Alex | Adri | Pendiente |
-| Digitalización | Alex | Pablo | Adri | Pendiente |
-| Sostenibilidad y mediciones | Adri | Alex | Pablo | Pendiente |
-| Memoria común y declaración de IA | Pablo | Adri | Alex | Pendiente |
+| Inglés escrito: README, API, glosario y resumen | Alex | Adri | Pablo | En curso: README, glosario y resumen en `docs/english/`; falta la revisión de Adri y que Pablo lo defienda |
+| Inglés oral: vídeo, guion y defensa | Adri | Pablo | Alex | En curso: guion en `docs/english/video_script.md`; vídeo sin grabar |
+| IPE: negocio, costes, plan y actas | Pablo | Alex | Adri | En curso: Lean Canvas, DAFO y competencia, presupuesto (`budget.xlsx`), forma jurídica y plan en `docs/ipe/`. Faltan las actas de reunión y los enlaces de `portfolios.md` |
+| Digitalización | Alex | Pablo | Adri | En curso: diagrama de flujo de datos e informe borrador en `docs/digitalizacion/` |
+| Sostenibilidad y mediciones | Adri | Alex | Pablo | En curso: informe y decálogo; mediciones por ejecutar (`optimizations_benchmark.md`) |
+| Memoria común y declaración de IA | Pablo | Adri | Alex | En curso: memoria del hito y PDF actualizados el 11/12; declaraciones de IA de Alex y Pablo hechas, la de Adri por confirmar |
 
 Los tres participan en vídeo y defensa, revisan sus contribuciones y actualizan sus portfolios. Quien lleva la memoria coordina, no redacta a ciegas todo lo de los otros.
 

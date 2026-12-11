@@ -25,9 +25,9 @@
 * **Auditoría:** `old_value` y `new_value` guardan texto del tipo `estado=ABIERTA; responsable=null; fechaObjetivo=null`.
 * **Qué NO hace esta tarea (es de T10, Alex):** la prueba de dos usuarios a la vez con barrera. Aquí solo se compara `versionActual` con la versión guardada y se devuelve 409. Si dos peticiones pasan la comprobación a la vez, la protección real es el `@Version` de JPA, que T10 tiene que probar y traducir a 409 (ahora saldría como error 500).
 * **Aportación de revisión (pendiente de Alex):** intenta saltar un paso prohibido (por ejemplo `ABIERTA` a `RESUELTA`) y comprueba el error.
-* **Evidencia:** `RemediationControllerTests.java`. La suite completa (`./mvnw test`) se ha ejecutado y pasa (ejecución de Alex, 11/12/2026).
+* **Evidencia:** `RemediationControllerTests.java`. La suite completa (`./mvnw test`) se ha ejecutado y pasa (ejecución de Alex, 11/12/2026). Pablo la repitió el 11/12/2026 a las 18:41: 43 pruebas, 0 fallos (`docs/evidencias/PABLO_01_suite_43_tests.png`).
 * **Demostración (Adri, 11/12/2026):** hice el recorrido completo de VFU-0006 en Postman. El historial mostró tres cambios de `analyst` y los comentarios conservaron la evidencia de la resolución. [Historial](../evidencias/ADRI_T09_remediacion.png) y [comentarios](../evidencias/ADRI_T09_comentarios.png).
 * **Pregunta clave:** ¿qué diferencia hay entre comentar «está arreglado» y guardar una transición válida con evidencia y auditoría? Respuesta: el comentario solo es texto; la transición se valida (orden, responsable, evidencia), cambia el estado y deja un evento de auditoría con usuario y fecha en la misma transacción.
 * **Pendiente de la guía (paso 7 de 10.2):** mostrar estado, comentarios e historial en el detalle de web (T13) y móvil (T15). Los endpoints ya existen.
 * **Tiempo real:** Pablo: aprox. 60 min (estimado por Pablo).
-* **Estado y siguiente paso:** Entregada por Pablo, suite ejecutada y en verde (pendiente de la revisión de Alex y la demo de Adri). Se cierra cuando T06 esté terminada.
+* **Estado y siguiente paso:** Entregada por Pablo, suite ejecutada y en verde (demostrada por Adri el 11/12/2026, pendiente de la revisión de Alex). Se cierra cuando T06 esté terminada.

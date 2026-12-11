@@ -4,27 +4,27 @@ El hito cubre T01 a T12 (12 de 18 tareas = 67 %). T13-T18 son de la entrega fina
 Marcad con `[x]` lo que hagáis. Una revisión o demo solo cuenta si la hace la persona indicada, ejecutando ella misma.
 
 ## Para los tres, ya
-- [ ] `git pull` y copiar `.env.example` a `.env` (rellenar `DB_PASSWORD`, `JWT_SECRET` de 32+ caracteres y `SSL_KEYSTORE_PASSWORD`).
-- [ ] Generar el certificado: `cd backend` y `.\scripts\generate-cert.ps1`.
-- [ ] `.\mvnw.cmd test` en verde (deben salir 43 tests: los 37 anteriores + 6 de proveedores de Pablo).
-- [ ] Arrancar el backend y abrir `https://localhost:8443/api/health`.
+- [x] `git pull` y copiar `.env.example` a `.env` (rellenar `DB_PASSWORD`, `JWT_SECRET` de 32+ caracteres y `SSL_KEYSTORE_PASSWORD`).
+- [x] Generar el certificado: `cd backend` y `.\scripts\generate-cert.ps1`.
+- [x] `.\mvnw.cmd test` en verde (deben salir 43 tests: los 37 anteriores + 6 de proveedores de Pablo).
+- [x] Arrancar el backend y abrir `https://localhost:8443/api/health`.
 - [ ] Pasar la colección Postman (`backend/tests/README.md`) con el backend arrancado y guardar una captura del resultado para la memoria.
 
 ## Pablo
-- [ ] **Revisar T10** (Alex): ejecutar `ConcurrencyControllerTests`, leer `FICHA_T10_Alex.md` y aportar una prueba, corrección o mejora propia; anotarlo en la ficha.
-- [ ] **Revisar T08** (Adri): importar el lote inválido y luego el de 20 válidos (carpeta 05 de Postman).
+- [x] **Revisar T10** (Alex): ejecutar `ConcurrencyControllerTests`, leer `FICHA_T10_Alex.md` y aportar una prueba, corrección o mejora propia; anotarlo en la ficha.
+- [x] **Revisar T08** (Adri): importar el lote inválido y luego el de 20 válidos (carpeta 05 de Postman).
 - [ ] **Revisar T02, T04, T14 y T16** cuando toque (T14 y T16 son de la entrega final).
-- [ ] **T12 (suya, ya subida a `main`):** ejecutar `ProviderControllerTests` (6 pruebas), leer `FICHA_T12_Pablo.md` y `docs/sge/provider_business_rules.md` y poder explicar la regla de riesgo y las preguntas de la ficha. Si usó Claude para escribirla, tiene que decirlo en su declaración de IA.
-- [ ] **T09:** anotar su tiempo real y quitar el "pendiente de ejecutar" (la suite completa ya pasó).
-- [ ] **Demostrar** T05 (activos), T11 (informe en segundo plano), T07 y T13 (esta última es de la entrega final).
-- [ ] **T15 (esqueleto Android, ya subido a `main`):** abrir `android-app/` en Android Studio, sincronizar Gradle y comprobar que compila y que el login funciona (ver `android-app/README.md`).
-- [ ] **Memoria común** (coordina): revisar `docs/memoria/MEMORIA_HITO.md` y el PDF `docs/memoria/Memoria_DAM2_VulnFollowUp.pdf` antes de incluirlo en la entrega.
-- [ ] **IPE:** revisar `docs/ipe/` (Lean Canvas, DAFO, presupuesto, plan) y rellenar los huecos [COMPLETAR]; escribir las actas y el `portfolios.md` (no se pueden generar a posteriori).
+- [x] **T12 (suya, ya subida a `main`)** (ejecutadas las 6 pruebas a las 18:42; ensayar la explicación de la regla de riesgo): ejecutar `ProviderControllerTests` (6 pruebas), leer `FICHA_T12_Pablo.md` y `docs/sge/provider_business_rules.md` y poder explicar la regla de riesgo y las preguntas de la ficha. Si usó Claude para escribirla, tiene que decirlo en su declaración de IA.
+- [x] **T09:** anotar su tiempo real y quitar el "pendiente de ejecutar" (la suite completa ya pasó).
+- [ ] **Demostrar** T05 (activos), T11 (informe en segundo plano), T07 y T13. Hecho: T05 (19:37) y T11 (19:35, sin el caso de fallo). T07: la demo está escrita pero falta que ejecutes tú `CvssValidatorTests`. T13 es de la entrega final.
+- [x] **T15 (esqueleto Android, ya subido a `main`)** (probado por Pablo el 11/12: compila y el login funciona): abrir `android-app/` en Android Studio, sincronizar Gradle y comprobar que compila y que el login funciona (ver `android-app/README.md`).
+- [ ] **Memoria común** (coordina): `MEMORIA_HITO.md` y su PDF `Memoria_DAM2_VulnFollowUp.pdf` actualizados el 11/12 (T15, IPE y declaración de IA de Pablo). Falta confirmar la declaración de IA de Adri y volver a exportar el PDF si alguien cambia la memoria.
+- [ ] **IPE:** Lean Canvas, DAFO con competencia, presupuesto (`budget_borrador.md` y `budget.xlsx`), forma jurídica y plan ya rellenados el 11/12. Faltan: las actas de reunión (se escriben el día de la reunión, hay plantilla), los enlaces personales de `portfolios.md` y confirmar las hipótesis del presupuesto (horas estimadas y tarifa).
 
 ## Adri
-- [ ] **Demostrar T10** (Alex): arrancar el backend y explicar sin ayuda por qué el segundo cambio recibe 409 y qué queda (o no) en estado, comentario y auditoría.
-- [ ] **Demostrar T09** (Pablo): recorrido ABIERTA, PENDIENTE, RESUELTA, CERRADA; dónde aparece la evidencia y quién hizo cada cambio.
-- [ ] **Revisar T12** (Pablo): probar un proveedor sin activos, otro con revisión vencida y una vulnerabilidad compartida por dos activos; intentar editar como ANALYST (debe dar 403).
+- [x] **Prueba de T10 por Adri:** ejecutó los dos tests de concurrencia sin fallos y comprobó el 409 por versión antigua en Postman. Capturas `ADRI_T10_concurrencia.png` y `ADRI_T10_version_antigua.png`.
+- [x] **Demo de T09 por Adri:** recorrió los estados en Postman y comprobó el historial y la evidencia en comentarios. Capturas `ADRI_T09_remediacion.png` y `ADRI_T09_comentarios.png`.
+- [x] **Revisión de T12 por Adri:** comprobó los tres informes de proveedor y el rechazo 403 al editar como ANALYST. Capturas `ADRI_T12_*.png`.
 - [ ] **Revisar T01, T06, T07, T13 y T18** cuando toque.
 - [ ] **Demostrar T03, T04, T15 y T16** cuando toque.
 - [ ] **T11 (suya):** hacer que Alex la revise, anotar el tiempo real y explicar por qué hay un solo hilo y una cola de 8.

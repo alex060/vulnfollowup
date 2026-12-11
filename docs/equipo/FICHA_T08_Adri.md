@@ -15,4 +15,4 @@
 * **Evidencia:** Archivos en `data/`, código en `backend/` y ejecución de `./mvnw.cmd test` (28/28 OK).
 * **Demostración (pendiente de Alex):** Alex ejecuta la importación y explica la diferencia entre validar antes y hacer rollback.
 * **Tiempo real:** Adri: 50 min (archivos JSON, servicio transaccional, controlador y pruebas).
-* **Estado y siguiente paso:** Entregada por Adri (pendiente de revisión de Pablo).
+* **Estado y siguiente paso:** Entregada por Adri y revisada por Pablo (11/12/2026, 19:29); pendiente de la demostración de Alex.

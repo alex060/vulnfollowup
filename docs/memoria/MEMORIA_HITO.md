@@ -76,6 +76,7 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 - **Revisión de T08 por Pablo (11/12/2026, 19:29).** Como ANALYST, importó `data/vulnerabilities_invalid.json`: la API devolvió `400` con `Registro 2: La severidad 'BAJA' no corresponde al score 9.8 (debe ser CRITICA)` y el primer registro del lote, que era válido, no quedó guardado (`VFU-0201` devolvió `404`), es decir, se deshace todo el lote. Después importó `data/vulnerabilities_seed.json`: `201` con `importedCount: 20` y `VFU-0101` consultable (`200`).
 - **Demostración de T11 por Pablo (11/12/2026, 19:35).** Con la app en marcha, el ADMIN pidió un informe CSV (`202`), el trabajo pasó de `RUNNING` a `COMPLETED` con 26 filas, la descarga devolvió `200` y un VIEWER recibió `403` al consultar y al descargar. No se probó el caso de fallo.
 - **Demostración de T05 por Pablo (11/12/2026, 19:37).** Con la app en marcha, un ANALYST creó un activo vinculado a HostingSur (`201`), lo vio en la lista, lo desactivó con `PATCH` a `INACTIVO` (`200`, sin borrarlo), un duplicado con el mismo nombre y entorno devolvió `409` y un VIEWER recibió `403`.
+- **T15 (esqueleto Android), Pablo, 11/12/2026.** Abrió `android-app/` en Android Studio: el proyecto compila y el login funciona contra la API. No hay captura de esta prueba.
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
 ![Suite completa ejecutada por Pablo: 43 tests](../evidencias/PABLO_01_suite_43_tests.png)
@@ -154,7 +155,7 @@ Los bocetos de Android muestran cómo se pasa del login a la lista, los filtros,
 ## 7. Estado de los módulos transversales
 | Módulo | Estado real hoy | Qué falta |
 | --- | --- | --- |
-| IPE | Avance en `docs/ipe/`: Lean Canvas, SWOT/competencia, presupuesto y plan de trabajo | Cifras reales del presupuesto, actas de reunión y portfolios (los completa el equipo) |
+| IPE | En `docs/ipe/`: Lean Canvas, DAFO con tres competidores (precios consultados el 11/12/2026), presupuesto con horas y tarifa (también en `budget.xlsx`), forma jurídica y plan de trabajo | Las actas de reunión (no se pueden generar a posteriori), los enlaces de `portfolios.md` y confirmar las hipótesis del presupuesto (horas estimadas y tarifa) |
 | SGE | BPMN del proceso de proveedores, reglas de negocio y regla de riesgo en `docs/sge/` | Revisión por Pablo y validación del criterio de riesgo |
 | Digitalización | Diagrama de flujo de datos y avance del informe en `docs/digitalizacion/` | Revisar y completar el análisis con datos reales |
 | Sostenibilidad | Informe, decálogo y plan de medición en `docs/sostenibilidad/` | Ejecutar las mediciones del plan y anotar los datos observados |
@@ -167,7 +168,7 @@ Cada integrante indica qué hizo con ayuda de IA y qué comprobó personalmente.
 
 **Adri.** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos de T09 y T10 y la revisión de T12 las ejecuté yo siguiendo los pasos que preparamos.
 
-**Pablo.** He usado Claude (Anthropic) para orientarme y para entender todo con mayor facilidad. También me ayudó con scripts para probar la app, con la redacción de mis apartados y con las primeras versiones del código y las pruebas. Las pruebas, revisiones y demos de esta entrega las ejecuté yo.
+**Pablo.** He usado Claude (Anthropic) para orientarme y para entender todo con mayor facilidad. También me ayudó con scripts para probar la app, con la redacción de mis apartados y con las primeras versiones del código y las pruebas. Las pruebas, revisiones y demos de esta entrega las ejecuté yo. El esqueleto de Android (T15) lo abrí y probé yo en Android Studio (compila y el login funciona). La colección completa de Postman la ejecutaron Alex y Adri, no yo.
 
 ## Anexo. Resultado de cada petición de Newman
 

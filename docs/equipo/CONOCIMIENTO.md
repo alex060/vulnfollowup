@@ -38,7 +38,7 @@ Niveles: **Entiendo** = lo explico con mis palabras; **Ejecuto** = lo arranco y 
 
 ## Registro de comprobaciones
 
-Todavía no hay comprobaciones registradas. Añadid filas cuando se realicen.
+Comprobaciones registradas hasta ahora. Un compañero tiene que confirmar los niveles marcados como «Pendiente».
 
 | Fecha | Persona y tema | Nivel demostrado | Compañero que comprobó | Evidencia o duda pendiente |
 | --- | --- | --- | --- | --- |
@@ -49,10 +49,15 @@ Todavía no hay comprobaciones registradas. Añadid filas cuando se realicen.
 | 2026-12-09 | Adri — CVSS, vector y severidad (T07) | Entiendo | Revisado en local | Revisada T07 de Alex y ejecutados sus 4 tests en `CvssValidatorTests` (4/4 OK). |
 | 2026-12-09 | Adri — Importación, validación y rollback (T08) | Ejecuto | Pendiente de Pablo | Creado `POST /api/imports/vulnerabilities`, JSONs en `data/` y 3 tests en `ImportControllerTests` (3/3 OK). |
 | 2026-12-09 | Alex — API de activos (T05) | Ejecuto | Revisión de código y tests | Verificado flujo completo en `AssetController`/`AssetService` y ampliado `AssetControllerTests.java` con casos 400/403/404 (4/4 OK). |
+| 2026-12-11 | Pablo — Concurrencia y conflicto de versión (T10, revisión) | Ejecuto | Pendiente de un compañero | `ConcurrencyControllerTests` 2/2 (18:44) y repetición sin `@Version`: fallan en el `setUp`. Capturas `PABLO_03` y `PABLO_04` en `docs/evidencias/`. |
+| 2026-12-11 | Pablo — Importación, validación y rollback (T08, revisión) | Ejecuto | Pendiente de un compañero | Lote inválido: `400` y no se guarda nada; lote de 20: `201` (19:29). Captura `PABLO_06`. |
+| 2026-12-11 | Pablo — API de activos (T05, demo) | Ejecuto | Pendiente de un compañero | Creó, listó y desactivó un activo; duplicado `409`; VIEWER `403` (19:37). Captura `PABLO_08`. |
+| 2026-12-11 | Pablo — Hilos, tareas y proceso externo (T11, demo) | Ejecuto (sin probar el fallo) | Pendiente de un compañero | Informe CSV: `RUNNING` a `COMPLETED` con 26 filas, VIEWER `403` (19:35). No probó `FAILED`. Captura `PABLO_07`. |
+| 2026-12-11 | Pablo — Android, conexión y login (T15) | Ejecuto | Pendiente de un compañero | Abrió `android-app/` en Android Studio: compila y el login funciona. Sin captura. |
 
 ## Ensayo individual final
 
-Para comprobar «Hilos, tareas y proceso externo» queda pendiente que Pablo ejecute la demo de la [ficha T11](FICHA_T11_Adri.md) y explique qué hace el hilo, qué hace el proceso Java y dónde se ve el resultado si falla.
+Para comprobar «Hilos, tareas y proceso externo» Pablo ya ejecutó la demo de la [ficha T11](FICHA_T11_Adri.md) (pasos 1 a 4, 11/12/2026, 19:35). Queda pendiente que pruebe el paso 5 (fallo controlado) y explique qué hace el hilo, qué hace el proceso Java y dónde se ve el resultado si falla.
 
 Cada uno responde por separado cinco preguntas mezcladas del apartado 19 de la guía. Al comparar, anotad dudas concretas: por ejemplo, «sé definir rollback pero no sé enseñar su prueba». Repetid esa prueba antes de marcar Defiendo.
 

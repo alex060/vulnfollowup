@@ -200,3 +200,9 @@ Ejecutada por Pablo el 11/12/2026 a las 19:35 con la app en marcha. El ADMIN pid
 Ejecutada por Pablo el 11/12/2026 a las 19:37 con la app en marcha. Como ANALYST creó un activo vinculado a HostingSur (`201`), lo vio en la lista de activos, lo desactivó con `PATCH` a `INACTIVO` (`200`, sin borrarlo), comprobó que un duplicado con el mismo nombre y entorno devuelve `409` y que un VIEWER recibe `403` al intentar crear.
 
 ![T05: flujo de activos](../evidencias/PABLO_08_T05_demo.png)
+
+### 4.7. T15 (esqueleto Android: login)
+Probado por Pablo el 11/12/2026: abrió `android-app/` en Android Studio, el proyecto compila y el login funciona contra la API. No hay captura de esta prueba. Instrucciones y dirección del backend en `android-app/README.md`.
+
+### 4.8. Tiempos reales
+T03: 90 min · T06: 70 min · T09: aprox. 60 min · T12: aprox. 60 min (fichas de `docs/equipo/`).

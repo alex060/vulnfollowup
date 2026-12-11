@@ -9,7 +9,7 @@
 | **Propuesta de valor única** | Un único registro de activos, proveedores y vulnerabilidades con CVSS validado, trazabilidad completa y riesgo de proveedores calculado, listo para auditorías DORA. |
 | **Solución** | API segura (HTTPS, roles), flujo de remediación con evidencias, importación por lotes, informes, clientes web y móvil. |
 | **Canales** | Venta directa a responsables de seguridad, consultoras asociadas, demo en vídeo. |
-| **Fuentes de ingresos** | Suscripción mensual por organización (según nº de usuarios o activos) y servicio de implantación. **[COMPLETAR precios con el presupuesto]** |
+| **Fuentes de ingresos** | Suscripción mensual por organización (según nº de usuarios o activos) y servicio de implantación. Precio propuesto: 99 € al mes por organización (1.188 € al año); con 4 organizaciones se cubre el coste de desarrollo (ver `budget_borrador.md`). |
 | **Estructura de costes** | Horas de desarrollo y mantenimiento, alojamiento en la nube, licencias, soporte. |
 | **Métricas clave** | Vulnerabilidades críticas abiertas, tiempo medio de remediación, proveedores en riesgo, usuarios activos. |
-| **Ventaja competitiva** | Enfoque específico en DORA y terceros TIC, sencillez y coste bajo frente a suites grandes. **[Contrastar con el análisis de competencia]** |
+| **Ventaja competitiva** | Enfoque específico en DORA y terceros TIC, sencillez y coste bajo frente a suites grandes. Frente a una licencia anual de Nessus Professional (4.790 $) o a los precios por activo de Qualys y Rapid7, VulnFollowUp cobra por organización (ver `swot_competition.md`). |

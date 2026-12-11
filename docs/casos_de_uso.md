@@ -7,7 +7,7 @@ Para la memoria PDF, exportad cada uno como imagen desde mermaid.live.
 
 | Actor | Quién es | Qué puede hacer |
 | --- | --- | --- |
-| **ADMIN** | Responsable de seguridad | Todo lo de ANALYST + lanzar y descargar informes (`/api/reports`, `/api/jobs`). Las rutas `/api/providers/**` de escritura están reservadas a ADMIN en la configuración de seguridad (el CRUD de proveedores aún no está implementado). |
+| **ADMIN** | Responsable de seguridad | Todo lo de ANALYST + lanzar y descargar informes (`/api/reports`, `/api/jobs`). Las rutas `/api/providers/**` de escritura están reservadas a ADMIN en la configuración de seguridad (el CRUD de proveedores está implementado en T12). |
 | **ANALYST** | Analista de vulnerabilidades | Leer; crear/editar activos y vulnerabilidades; valorar CVSS; cambiar estado; comentar; importar JSON. **No** gestiona proveedores ni informes. |
 | **VIEWER** | Consulta / auditoría | Solo lectura (GET). Cualquier escritura devuelve `403`. |
 | **Sistema (hilo de fondo)** | `ExecutorService` del backend | Genera los informes CSV sin bloquear la petición. |

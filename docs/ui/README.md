@@ -32,11 +32,11 @@ flowchart LR
 
 ## Prototipo en Figma
 
-Enlace público (solo lectura): _[pegar aquí el enlace de Figma]_. Estos PNG son la copia de respaldo para consultarlos sin conexión.
+Enlace público (solo lectura): <https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes>. Estos PNG son la copia de respaldo para consultarlos sin conexión.
 
 
 ## Figma (wireframes de las pantallas móviles)
 
 Boceto adicional de las pantallas móviles en `wireframes_moviles.svg` (editable), `wireframes_moviles.png` y `wireframes_moviles.pdf`, más una imagen por pantalla (`01_login.png` ... `06_activos.png`).
 
-Para el enlace público de Figma: en Figma, *File > Place image* (o arrastrar el `.svg` al lienzo), *Share > Anyone with the link > Can view* y pegar el enlace en el README principal, sección *UI/UX Design & Prototypes*.
+El enlace público de Figma (solo lectura) ya está pegado arriba y en el README principal, sección *UI/UX Design & Prototypes*.

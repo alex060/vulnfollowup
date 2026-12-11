@@ -72,6 +72,8 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 - **Postman/Newman.** La colección completa se ejecutó sobre la versión integrada `0c4ef0c`, con HTTPS, PostgreSQL 18.3 y una base aparte cargada con los datos iniciales. Newman 6.2.3 ejecutó **71 peticiones y 99 comprobaciones, con 0 fallos**. Se mantuvo la verificación SSL usando el certificado público local. El ADMIN descargó el CSV con `200` y el ANALYST recibió `403` al intentar descargarlo. [Resultado y comandos para repetirlo](../pruebas/RESULTADOS_HITO.md).
 - **Login web.** Compilaron React y TypeScript y pasó ESLint. Probamos la petición a través de Vite contra la API HTTPS. Un ANALYST válido recibió `200`, su rol y un token. Una contraseña incorrecta devolvió `401`.
 - Pruebas ejecutadas por Pablo en su equipo el 11/12/2026 (sobre `0c4ef0c`): la suite completa (`Tests run: 43, Failures: 0, Errors: 0`, 18:41), `ProviderControllerTests` de T12 (6 tests en verde, 18:42) y `ConcurrencyControllerTests` de T10 (2 tests en verde, 18:44). Como revisión de T10 comentó `@Version` temporalmente y las dos pruebas fallaron en el `setUp` (`NULL not allowed for column "version"`), lo que muestra que `@Version` también inicializa la versión; se restauró y volvió a verde. Detalle en `docs/memoria/MEMORIA_PABLO_T03_T06_T09_T12.md` (apartado 4).
+- **App en marcha con PostgreSQL (ejecutado por Pablo, 11/12/2026, 19:26).** Con `vulnfollowup_db` cargada con el esquema y los datos iniciales y el certificado local, el backend arrancó en `https://localhost:8443` y `GET /api/health` respondió `"status":"UP"`. El navegador marca "No es seguro" porque el certificado es autofirmado de desarrollo.
+- **Revisión de T08 por Pablo (11/12/2026, 19:29).** Como ANALYST, importó `data/vulnerabilities_invalid.json`: la API devolvió `400` con `Registro 2: La severidad 'BAJA' no corresponde al score 9.8 (debe ser CRITICA)` y el primer registro del lote, que era válido, no quedó guardado (`VFU-0201` devolvió `404`), es decir, se deshace todo el lote. Después importó `data/vulnerabilities_seed.json`: `201` con `importedCount: 20` y `VFU-0101` consultable (`200`).
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
 ![Suite completa ejecutada por Pablo: 43 tests](../evidencias/PABLO_01_suite_43_tests.png)
@@ -79,6 +81,10 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 ![ProviderControllerTests (T12): 6 tests](../evidencias/PABLO_02_T12_proveedores_6_tests.png)
 
 ![ConcurrencyControllerTests (T10): 2 tests](../evidencias/PABLO_03_T10_concurrencia_2_tests.png)
+
+![Health check por HTTPS con PostgreSQL (19:26)](../evidencias/PABLO_05_health_https.png)
+
+![Revisión de T08: lote inválido con rollback y lote de 20 (19:29)](../evidencias/PABLO_06_T08_revision.png)
 
 ![Extracto de la salida de Newman de la prueba integrada](../evidencias/NEWMAN_HITO_2026-12-11.png)
 

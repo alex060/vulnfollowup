@@ -180,3 +180,13 @@ Ejecutadas por Pablo en su equipo el 11/12/2026 (Windows, PowerShell, JetBrains 
 - Para ver qué hace `@Version`, se comentó temporalmente en `Vulnerability` (línea 40) y se repitió la prueba. Falló en el `setUp` de las dos pruebas con `NULL not allowed for column "version"`: sin `@Version` JPA no rellena la versión inicial y la columna no admite nulos. `@Version` no solo detecta el conflicto, también inicializa y aumenta la versión en cada guardado. Se restauró la línea y la prueba volvió a pasar en verde.
 
 ![T10 sin @Version: las dos pruebas fallan en el setUp](../evidencias/PABLO_04_T10_sin_version_falla.png)
+
+### 4.3. Aplicación en marcha con PostgreSQL (HTTPS)
+Con la base `vulnfollowup_db` cargada con `schema.sql` y `seed_data.sql` y el certificado local, el backend arrancó en `https://localhost:8443` y `/api/health` respondió `"status":"UP"` (19:26).
+
+![Health check por HTTPS](../evidencias/PABLO_05_health_https.png)
+
+### 4.4. T08 (revisión de la tarea de Adri): importación con rollback
+Ejecutado el 11/12/2026 a las 19:29 contra la app anterior, como ANALYST. El lote inválido (`data/vulnerabilities_invalid.json`) devolvió `HTTP 400` con `Registro 2: La severidad 'BAJA' no corresponde al score 9.8 (debe ser CRITICA)` y `VFU-0201`, el primer registro, válido, no quedó guardado (`404`): se deshace todo el lote. El lote de 20 (`data/vulnerabilities_seed.json`) devolvió `HTTP 201` con `importedCount: 20` y `VFU-0101` quedó consultable (`200`).
+
+![T08: lote inválido con rollback y lote de 20](../evidencias/PABLO_06_T08_revision.png)

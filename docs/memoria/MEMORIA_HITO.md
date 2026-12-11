@@ -102,7 +102,35 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 | T10 · Dos ediciones a la vez | Las dos peticiones salen con la misma versión. Una obtiene 200 y la otra 409. Solo la aceptada deja cambio, comentario y auditoría. |
 | T12 · Informe de proveedores | SoporteLocal no tiene activos, PagoSeguro tiene la revisión vencida y HostingSur cuenta una sola vez una vulnerabilidad vinculada a dos activos. Un ANALYST recibe 403 al intentar editar. |
 
-Estas son las comprobaciones previstas para la demo y revisión de Adri. Registraremos lo que salga cuando las ejecute él.
+### Comprobaciones personales de Adri
+
+Preparé una base de pruebas con los datos iniciales y arranqué el backend por HTTPS. La ruta `/api/health` devolvió `UP`.
+
+![Adri: backend de pruebas en marcha por HTTPS](../evidencias/ADRI_HTTPS_health.png)
+
+**T09.** En Postman pasé VFU-0006 de abierta a pendiente, resuelta y cerrada. El historial muestra los tres cambios hechos por el usuario de prueba `analyst`. En comentarios se quedó guardada la evidencia que escribí al resolverla.
+
+![T09: cambios de estado, evidencia e historial en PostgreSQL](../evidencias/ADRI_T09_remediacion.png)
+
+![T09: evidencia de la resolución guardada en comentarios](../evidencias/ADRI_T09_comentarios.png)
+
+**T10.** En Postman repetí una petición con la versión 0 cuando el registro ya estaba en la 1. La API respondió 409. Después ejecuté las dos pruebas de concurrencia de Maven y ambas pasaron. Esas pruebas reproducen el caso simultáneo y comprueban que el cambio rechazado no deja comentario ni auditoría.
+
+![T10: Postman rechaza el segundo envío con una versión antigua](../evidencias/ADRI_T10_version_antigua.png)
+
+![T10: las dos pruebas de concurrencia pasan](../evidencias/ADRI_T10_concurrencia.png)
+
+**T12.** Consulté tres informes como ANALYST. SoporteLocal salió con cero activos y PagoSeguro con la revisión pendiente. En HostingSur, VFU-0001 aparece una sola vez aunque afecta a dos activos. Cuando intenté cambiar el servicio de HostingSur, el servidor me devolvió 403.
+
+![T12: SoporteLocal sin activos](../evidencias/ADRI_T12_sin_activos.png)
+
+![T12: PagoSeguro con la revisión pendiente](../evidencias/ADRI_T12_revision_vencida.png)
+
+![T12: una vulnerabilidad de HostingSur con dos activos afectados](../evidencias/ADRI_T12_proveedores.png)
+
+![T12: el ANALYST recibe 403 al intentar editar HostingSur](../evidencias/ADRI_T12_403.png)
+
+**T11.** Estimo que me llevó entre 1 y 2 horas. Es una estimación porque no apunté el tiempo.
 
 ## 6. UI/UX
 El cliente web envía el usuario y la contraseña a `POST /api/auth/login`. En las capturas se ve el formulario, el aviso tras recibir un `401` y la sesión iniciada como ANALYST tras recibir un `200`.
@@ -112,6 +140,12 @@ El cliente web envía el usuario y la contraseña a `POST /api/auth/login`. En l
 ![Web: aviso con contraseña incorrecta, HTTP 401](../evidencias/WEB_02_login_invalido.png)
 
 ![Web: sesión iniciada con el rol ANALYST, HTTP 200](../evidencias/WEB_03_sesion.png)
+
+También compilamos la app Android con Gradle y entramos como ANALYST en un emulador con API 37. La conexión directa a `10.0.2.2` falló en esta máquina. Para la prueba usamos `adb reverse`, que lleva el puerto 8080 del emulador al backend local. Android mostró el rol y confirmó el token con `GET /api/auth/me`. Los pasos están en el [README de Android](../../android-app/README.md).
+
+![Android: formulario de login en el emulador](../evidencias/ANDROID_01_login.png)
+
+![Android: sesión ANALYST con token verificado por la API](../evidencias/ANDROID_02_sesion.png)
 
 Los bocetos de Android muestran cómo se pasa del login a la lista, los filtros, el detalle y el cambio de estado. La carpeta `docs/ui/` incluye la correspondencia con los endpoints y las exportaciones. [Figma en modo lectura](https://www.figma.com/design/llNnqtgbAJ59zK6OqMKOdu/VulnFollowUp-wireframes).
 
@@ -131,7 +165,7 @@ Cada integrante indica qué hizo con ayuda de IA y qué comprobó personalmente.
 
 **Alex.** He usado Claude (Anthropic) como asistente en: la implementación y las pruebas de concurrencia de T10 (`@Version`, manejador del 409 y `ConcurrencyControllerTests`); la configuración de credenciales externas y HTTPS local; la integración de HTTPS en la colección Postman de Pablo; la especificación de casos de uso y los diagramas; el README y la documentación inicial de los módulos transversales. Integré en mi rama los cambios de Adri y Pablo y corregí un fallo de un test existente tras esa integración. La suite completa la ejecuté yo en mi equipo (`.\mvnw.cmd test`, 43 de 43 correctos). Los commits llevan a Claude como coautor. Los resultados de tests y los commits de esta memoria son de mis ejecuciones en mi equipo, y me preparo para explicar en la defensa lo que hace el control de concurrencia de T10 (`@Version`, el 409 y por qué el segundo usuario no pisa el cambio del primero).
 
-**Adri.** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos personales de T09 y T10, la revisión de T12 y el tiempo real de T11 quedan por confirmar.
+**Adri.** Usé ChatGPT y Codex como apoyo para preparar el inglés del README, el glosario y el resumen ejecutivo. También los usé para implementar y documentar el informe CSV de la T11, incorporar el login web y preparar esta revisión de la memoria. Con ayuda de Codex comprobamos el login y ejecutamos Newman en mi equipo sobre una base de pruebas. Las demos de T09 y T10 y la revisión de T12 las ejecuté yo siguiendo los pasos que preparamos.
 
 **Pablo.** He usado Claude (Anthropic) para orientarme y para entender todo con mayor facilidad. También me ayudó con scripts para probar la app, con la redacción de mis apartados y con las primeras versiones del código y las pruebas. Las pruebas, revisiones y demos de esta entrega las ejecuté yo.
 

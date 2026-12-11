@@ -102,13 +102,13 @@ Antes de entregar: ensayo con intercambio de presentadores y preguntas individua
 * **Dependencias:** T01 entregada y revisada.
 * **Pasos realizados:**
   1. **Backend (Spring Boot):** Generado en `backend/` con Java 21 LTS (Spring Boot 4.1.2), Maven Wrapper (`mvnw`), dependencias de Web, Data JPA, PostgreSQL y Validation. Creado el endpoint de salud `HealthController` (`GET /api/health`).
-  2. **Configuración BD:** Preparado `application.properties.example` para PostgreSQL en puerto 5432.
+  2. **Configuración BD:** PostgreSQL escucha en 5432. Para preparar el entorno actual, copia `.env.example` a `.env` en la raíz y rellena las variables de la base de datos.
   3. **Frontend Web (React + Vite):** Generado en `desktop-client/` con React 18, TypeScript, ESLint y Vite. Verificado el arranque en caliente con `npm run dev` en puerto 5173.
   4. **App Móvil (Android):** Creado en `android-app/` mediante Android Studio con plantilla *Empty Activity*, Kotlin y Jetpack Compose, listo para compilar y ejecutar en emulador.
   5. **Documentación:** Actualizados los `README.md` de cada subproyecto con instrucciones paso a paso para arranque limpio.
 * **Comprobación normal y de error:**
   - Caso normal: Backend compila sin errores (`BUILD SUCCESS`), responde `GET /api/health` con JSON `{"status": "UP"}`. Web arranca en `http://localhost:5173/`. Android compila y sincroniza Gradle correctamente.
-  - Caso error: La falta de archivo de configuración de base de datos se previene mediante `application.properties.example` para evitar fugas de credenciales en Git.
+  - Caso de error: si falla la conexión, comprueba los datos de PostgreSQL en tu `.env` local. El repositorio incluye `.env.example` como plantilla.
 * **Aportación de revisión (pendiente de Pablo):** Pablo comprueba versiones, dependencias y pasos de arranque en copia limpia.
 * **Evidencia:** Repositorio con los tres proyectos funcionales y capturas de arranque web (`Vite ready`), backend (`HealthController`) y Android Studio (`MainActivity.kt`).
 * **Demostración (pendiente de Alex):** Alex arranca los servicios siguiendo las instrucciones de Adri.

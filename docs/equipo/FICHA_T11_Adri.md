@@ -1,7 +1,8 @@
 # T11 · Informe CSV en segundo plano
 
 - Responsable: Adri. Revisa Alex y demuestra Pablo.
-- Estado: implementada y probada en local. Revisión y demo pendientes.
+- Estado: implementada y probada. Pablo hizo la demo de generación y descarga. Queda la revisión de Alex.
+- Tiempo de trabajo de Adri: entre 1 y 2 horas, estimadas sin registro exacto.
 
 ## Qué hace
 

@@ -200,18 +200,48 @@
 ]
 ```
 
+#### `GET /api/providers/{id}`
+* **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`. `404` si no existe.
+
+#### `POST /api/providers`
+* **Acceso:** solo `ADMIN` (`403` para `ANALYST` y `VIEWER`).
+* **Request Body:**
+```json
+{
+  "nombre": "HostingSur",
+  "servicio": "Hosting Cloud e Infraestructura",
+  "criticidad": "ALTA",
+  "contratoReferencia": "CONT-2026-091",
+  "contacto": "soporte@hostingsur.ejemplo.es",
+  "ultimaRevision": "2026-10-15"
+}
+```
+* **Respuesta:** `201 Created` con el proveedor y `revisionPendiente`. `400` si la criticidad no es `BAJA`/`MEDIA`/`ALTA`, falta un campo obligatorio o la revisión es futura. `409` si ya existe el nombre.
+
+#### `PATCH /api/providers/{id}`
+* **Acceso:** solo `ADMIN`. Todos los campos son opcionales (también `activo`). `200 OK`, `404`, `409` (nombre repetido).
+
 #### `GET /api/providers/{id}/report`
 * **Acceso:** `ADMIN`, `ANALYST`, `VIEWER`.
-* **Propósito:** Resumen de riesgos DORA del proveedor sin duplicar conteos si una vulnerabilidad afecta a múltiples activos del mismo proveedor.
+* **Propósito:** Resumen de riesgos del proveedor. Cada vulnerabilidad cuenta **una sola vez** aunque afecte a varios activos del mismo proveedor. Se calcula siempre desde los datos actuales (regla en `docs/sge/provider_business_rules.md`).
 * **Respuesta (`200 OK`):**
 ```json
 {
   "providerId": 1,
   "nombre": "HostingSur",
+  "criticidad": "ALTA",
+  "ultimaRevision": "2026-10-15",
+  "revisionPendiente": false,
+  "enRiesgo": true,
+  "nivelRiesgoCalculado": "ALTO",
   "totalActivos": 3,
   "totalVulnerabilidadesPendientes": 1,
   "vulnerabilidadesCriticas": 1,
-  "nivelRiesgoCalculado": "ALTO"
+  "activos": [{ "id": 1, "nombre": "API de pagos", "entorno": "PRODUCCION" }],
+  "pendientes": [{
+    "id": "VFU-0001", "titulo": "Inyección SQL", "estado": "ABIERTA", "severidad": "CRITICA",
+    "score": 9.8, "fechaObjetivo": "2026-12-01", "activosAfectados": ["API de pagos", "Servidor de Base de Datos Principal"]
+  }]
 }
 ```
 

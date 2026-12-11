@@ -19,3 +19,6 @@ spring.jpa.properties.hibernate.format_sql=true
 # Clave secreta para firmar tokens JWT temporales (definir variable JWT_SECRET en produccion)
 app.jwt.secret=${JWT_SECRET:cambia-esta-clave-secreta-de-al-menos-32-bytes}
 app.jwt.expiration-seconds=28800
+
+# T12: meses desde la ultima revision de un proveedor tras los cuales aparece "Revision pendiente"
+app.providers.review-months=12

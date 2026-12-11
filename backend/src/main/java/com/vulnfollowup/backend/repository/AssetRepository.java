@@ -10,4 +10,6 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
     List<Asset> findAllByOrderByIdAsc();
 
     boolean existsByNameIgnoreCaseAndEnvironmentIgnoreCase(String name, String environment);
+
+    List<Asset> findByProviderIdAndStatusOrderByIdAsc(Long providerId, String status);
 }

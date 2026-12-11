@@ -25,9 +25,9 @@
 * **Auditoría:** `old_value` y `new_value` guardan texto del tipo `estado=ABIERTA; responsable=null; fechaObjetivo=null`.
 * **Qué NO hace esta tarea (es de T10, Alex):** la prueba de dos usuarios a la vez con barrera. Aquí solo se compara `versionActual` con la versión guardada y se devuelve 409. Si dos peticiones pasan la comprobación a la vez, la protección real es el `@Version` de JPA, que T10 tiene que probar y traducir a 409 (ahora saldría como error 500).
 * **Aportación de revisión (pendiente de Alex):** intenta saltar un paso prohibido (por ejemplo `ABIERTA` a `RESUELTA`) y comprueba el error.
-* **Evidencia:** `RemediationControllerTests.java`. **Pendiente de ejecutar** `./mvnw.cmd test` (la suite completa) antes de dar la tarea por buena.
+* **Evidencia:** `RemediationControllerTests.java`. La suite completa (`./mvnw test`) se ha ejecutado y pasa (ejecución de Alex, 11/12/2026).
 * **Demostración (pendiente de Adri):** hace el recorrido ABIERTA, PENDIENTE, RESUELTA, CERRADA sin ayuda y localiza dónde aparece la evidencia y quién hizo cada cambio.
 * **Pregunta clave:** ¿qué diferencia hay entre comentar «está arreglado» y guardar una transición válida con evidencia y auditoría? Respuesta: el comentario solo es texto; la transición se valida (orden, responsable, evidencia), cambia el estado y deja un evento de auditoría con usuario y fecha en la misma transacción.
 * **Pendiente de la guía (paso 7 de 10.2):** mostrar estado, comentarios e historial en el detalle de web (T13) y móvil (T15). Los endpoints ya existen.
-* **Tiempo real:** Pablo: pendiente de anotar.
-* **Estado y siguiente paso:** Entregada por Pablo (pendiente de ejecutar la suite y de revisión de Alex). Se cierra cuando T06 esté terminada.
+* **Tiempo real:** Pablo: _[completar con los minutos reales]_ min.
+* **Estado y siguiente paso:** Entregada por Pablo, suite ejecutada y en verde (pendiente de la revisión de Alex y la demo de Adri). Se cierra cuando T06 esté terminada.

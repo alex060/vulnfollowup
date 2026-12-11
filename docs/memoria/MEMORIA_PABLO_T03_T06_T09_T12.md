@@ -154,3 +154,29 @@ flowchart TD
 | Lanzar y descargar informes CSV | Sí | No (403) | No (403) |
 
 Se comprueba en el servidor (`SecurityConfig`) y lo cubren las pruebas automáticas y la carpeta 06 de la colección de Postman.
+
+## 4. Evidencias de ejecución (Pablo)
+
+Ejecutadas por Pablo en su equipo el 11/12/2026 (Windows, PowerShell, JetBrains Runtime 21.0.11), sobre la versión integrada `0c4ef0c`. Las capturas muestran la hora de cada ejecución.
+
+| Hora | Comando | Resultado observado | Captura |
+| :--- | :--- | :--- | :--- |
+| 18:41 | `.\mvnw.cmd test` | `Tests run: 43, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (23,7 s) | `PABLO_01_suite_43_tests.png` |
+| 18:42 | `.\mvnw.cmd test -Dtest=ProviderControllerTests` | `Tests run: 6, Failures: 0, Errors: 0`, `BUILD SUCCESS` | `PABLO_02_T12_proveedores_6_tests.png` |
+| 18:44 | `.\mvnw.cmd test -Dtest=ConcurrencyControllerTests` | `Tests run: 2, Failures: 0, Errors: 0`, `BUILD SUCCESS` | `PABLO_03_T10_concurrencia_2_tests.png` |
+| 18:48 | Igual, con `@Version` comentado en `Vulnerability` (prueba temporal) | `Tests run: 2, Errors: 2`, `BUILD FAILURE` | `PABLO_04_T10_sin_version_falla.png` |
+
+![Suite completa: 43 pruebas en verde](../evidencias/PABLO_01_suite_43_tests.png)
+
+![T12: ProviderControllerTests, 6 pruebas en verde](../evidencias/PABLO_02_T12_proveedores_6_tests.png)
+
+### 4.1. T12: pruebas de proveedores
+`ProviderControllerTests` tiene 6 pruebas: alta, edición y consulta por los tres roles; permisos (ANALYST y VIEWER no pueden crear ni editar); validaciones, duplicado y no encontrado; informe que marca "En riesgo" sin contar dos veces una vulnerabilidad compartida; el riesgo desaparece al resolver; y proveedor sin activos o con revisión vencida (muestra "Revisión pendiente" sin estar en riesgo).
+
+### 4.2. T10 (revisión de la tarea de Alex)
+![T10: ConcurrencyControllerTests, 2 pruebas en verde](../evidencias/PABLO_03_T10_concurrencia_2_tests.png)
+
+- La prueba sin protección imprimió `[T10 sin proteccion] responsable=Original, fechaObjetivo=2026-12-22, version=1 -> se ha perdido el cambio de Alex`. En la ficha de Alex consta el cambio de Adri: el resultado depende de qué hilo guarda el último, porque ambos se ejecutan a la vez. Sin protección, uno de los dos cambios se pierde sin avisar.
+- Para ver qué hace `@Version`, se comentó temporalmente en `Vulnerability` (línea 40) y se repitió la prueba. Falló en el `setUp` de las dos pruebas con `NULL not allowed for column "version"`: sin `@Version` JPA no rellena la versión inicial y la columna no admite nulos. `@Version` no solo detecta el conflicto, también inicializa y aumenta la versión en cada guardado. Se restauró la línea y la prueba volvió a pasar en verde.
+
+![T10 sin @Version: las dos pruebas fallan en el setUp](../evidencias/PABLO_04_T10_sin_version_falla.png)

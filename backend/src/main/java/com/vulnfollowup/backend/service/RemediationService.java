@@ -66,8 +66,8 @@ public class RemediationService {
 
         if (!req.versionActual().equals(v.getVersion())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "La vulnerabilidad ha cambiado (version actual " + v.getVersion()
-                            + "). Refresca y vuelve a intentarlo");
+                    "Otra persona ha modificado este registro (version actual " + v.getVersion()
+                            + "). Actualiza y revisa tu cambio");
         }
 
         String from = v.getStatus();

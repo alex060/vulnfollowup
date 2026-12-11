@@ -1,6 +1,7 @@
 package com.vulnfollowup.backend.controller;
 
 import com.vulnfollowup.backend.dto.ApiErrorResponse;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -33,6 +34,17 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleAccessDenied(AccessDeniedException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(ApiErrorResponse.of(403, "Forbidden", "No tienes permisos para realizar esta operacion"));
+    }
+
+    /**
+     * T10: dos peticiones leyeron la misma version y la segunda pierde la carrera. JPA (@Version) lo detecta al
+     * guardar (UPDATE ... WHERE version = ?) y aqui se traduce a 409 en lugar de dejar que salga como un 500.
+     */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ApiErrorResponse> handleOptimisticLock(OptimisticLockingFailureException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiErrorResponse.of(409, "Conflict",
+                        "Otra persona ha modificado este registro. Actualiza y revisa tu cambio"));
     }
 
     @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)

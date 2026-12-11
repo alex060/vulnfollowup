@@ -16,7 +16,7 @@
 | Infraestructura | API HTTPS en el puerto **8443**, certificado autofirmado PKCS12 generado con `keytool` (`backend/scripts/generate-cert.*`); PostgreSQL en 5432; web de desarrollo en 5173 | README |
 | Cliente web | React 19.3 + Vite 8.3 + TypeScript 6.0 (Node 18+) | `desktop-client/package.json` |
 | Cliente Android | Kotlin 2.2.10, Android Gradle Plugin 9.5.1, `minSdk` 26, `targetSdk` 37 | `android-app/` |
-| Pruebas | JUnit 5 + MockMvc (37 tests verificados antes de integrar T12; 42 con las 5 pruebas de proveedores de Pablo), Postman colección de 71 peticiones en 8 carpetas; Newman (CLI de Postman) para ejecutarla por consola | `backend/src/test`, `backend/tests` |
+| Pruebas | JUnit 5 + MockMvc (37 tests verificados antes de integrar T12; 43 con las 6 pruebas de proveedores de Pablo), Postman colección de 71 peticiones en 8 carpetas; Newman (CLI de Postman) para ejecutarla por consola | `backend/src/test`, `backend/tests` |
 | Contenedores (opcional) | Docker Compose: postgres:16 + backend + web (nginx) | `docker-compose.yml` |
 
 ## 2. Arquitectura y datos
@@ -68,7 +68,7 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 ## 5. Evidencias de ejecución
 - Suite JUnit: `Tests run: 37, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
 - Postman/Newman: **[COMPLETAR: captura del resultado de la colección con el backend arrancado]**.
-- Pruebas de proveedores (T12, de Pablo): 5 tests, **pendientes de ejecutar** en el momento de redactar este borrador (con ellas la suite debería dar 42).
+- Pruebas de proveedores (T12, de Pablo): 6 tests. **[COMPLETAR tras volver a ejecutar `.\mvnw.cmd test`: resultado real de la suite completa (43 tests)]**
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
 ## 6. UI/UX

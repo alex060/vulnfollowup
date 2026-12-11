@@ -187,12 +187,12 @@ class AuthSecurityTests {
                         .content("{}"))
                 .andExpect(status().isBadRequest());
 
-        // ADMIN supera el filtro de seguridad en /api/providers (404 porque T12 aun no implementa el controlador)
+        // ADMIN supera el filtro de seguridad en /api/providers (400 porque el cuerpo vacio no valida; ya existe el controlador de T12)
         mockMvc.perform(post("/api/providers")
                         .header("Authorization", "Bearer " + adminToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isBadRequest());
     }
 
     private String obtenerToken(String username, String password) throws Exception {

@@ -183,6 +183,24 @@ docker compose up --build -d    # web: http://localhost:8088
 ```
 In this mode the backend runs on plain HTTP inside the private Docker network (`SSL_ENABLED=false`); HTTPS applies to the local run above.
 
+### Try a basic flow by hand (Postman)
+
+1. In Postman, send a `POST` request to `https://localhost:8443/api/auth/login`. Select **Body → raw → JSON** and send:
+
+   ```json
+   {
+     "username": "analyst",
+     "password": "Analyst123!"
+   }
+   ```
+
+2. Copy the `token` from the response. For the next requests, select **Bearer Token** in the **Authorization** tab and paste it there.
+3. Send `GET https://localhost:8443/api/vulnerabilities` to see the sample records. Add `?estado=ABIERTA` to see only open issues.
+4. Pick a record and use `PATCH /api/vulnerabilities/{id}/status` to update its status. Use `GET /api/vulnerabilities/{id}/history` to see the change. The [API guide](docs/api/README.md) shows the required fields for each status.
+5. To try reports, sign in as `admin` and use the new token. Send `POST /api/reports`, then check the job using the path in the `Location` response header. When the status is `COMPLETED`, download the file with `GET /api/reports/{id}/download` using the job ID.
+
+All short paths in these steps start at `https://localhost:8443` (self-signed certificate: turn off SSL verification in Postman).
+
 ---
 
 ## 6. Team Members & Contributions

@@ -1,20 +1,17 @@
-# Executive summary for the Chief Risk Officer - DRAFT
+# VulnFollowUp Executive Summary
 
-**VulnFollowUp - tracking technology vulnerabilities and third-party ICT risk**
+VulnFollowUp helps the risk team track known security issues and decide which ones to fix first. It brings together the affected systems, the severity of each issue, and the progress of the fix. Teams can assign an owner, set a target date, and record proof that a fix was tested. The change history shows who updated a record and when. Admins can also download a CSV report of issues that still need work.
 
-**The problem.** Under the EU Digital Operational Resilience Act (DORA, Regulation 2022/2554), financial entities must show that they know which technology assets they have, which vulnerabilities affect them, who is fixing each one, and how much they depend on external ICT providers. Many teams still do this with spreadsheets, where a change made by one person can silently overwrite another's.
+## Current position
 
-**What VulnFollowUp does.** It is an internal, defensive web and mobile platform that keeps one shared record of assets, providers and vulnerabilities. Each vulnerability carries a CVSS 3.1 score that the system validates, and moves through a controlled workflow (open, pending remediation, resolved, closed) in which every change keeps its evidence and an audit entry.
+The demo uses fictional records from the project's test database. It covers **eight vulnerabilities across eight registered assets**. Four issues are open, two are waiting for a fix, one is resolved, and one is closed. Six still need action. Of those six, two are critical and one is high severity. All four open issues lack an assigned owner and a target date.
 
-**Why it matters for risk.**
-- *Prioritisation:* severity is calculated and checked by the system, not typed freely.
-- *Accountability:* each change records who made it, when, and with what evidence.
-- *Provider risk:* a provider is flagged "at risk" when it is highly critical and one of its assets has a pending critical vulnerability. The indicator is recalculated on every query, so it disappears as soon as the problem is resolved.
-- *Data integrity:* bulk imports are all-or-nothing, and two analysts editing the same record cannot overwrite each other (the second receives a clear conflict message).
-- *Access control:* viewers can only read; analysts cannot manage providers or run reports; passwords are stored hashed and all traffic uses HTTPS.
+## Recommended actions
 
-**Current status (milestone 60-70 %).** The REST API, security model, import, remediation workflow, concurrency protection, background CSV report and provider module are built and covered by automated tests. The web and Android clients are at skeleton stage and will be completed in the next phase.
+1. **Start with the payment processing issue (VFU-0007).** It has a severity score of **10.0 out of 10** and affects both the payment gateway and the payment API. Ask the Payments Team to confirm progress against the recorded target date of 25 November 2026. Coordinate the fix across both services and test both before marking the issue as resolved.
+2. **Assign the critical login issue (VFU-0001).** It could let someone get past the login check and has a severity score of **9.8 out of 10**. It affects the payment API and the main database server. Set an owner and a target date as soon as possible.
+3. **Plan the remaining fixes.** Give the high-severity issue with weak encryption settings on the payment gateway an owner and a target date. Check that the Web Team is on track to fix the customer data exposure by its recorded target date of 15 December 2026. Assign owners and dates to the other open items so they can be followed up.
 
-**Next steps.** Complete the web dashboard and the Android client, run integrated tests on all three platforms, and package a demonstration for the final delivery.
+The risk team can use the CSV report in regular reviews to check which issues still need an owner or a date and where work is falling behind. The change history and proof of testing help the team decide when an issue is ready to close.
 
-*(Draft: Alex to review wording; Adri reviews; Pablo defends it orally.)*
+*Source [VulnFollowUp demo records](../../database/seed_data.sql).*

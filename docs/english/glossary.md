@@ -1,42 +1,41 @@
-# Bilingual technical glossary (EN-ES) - DRAFT
+# VulnFollowUp technical glossary · Glosario técnico
 
-| # | English | Español | Definition (EN) |
-|---|---------|---------|-----------------|
-| 1 | Vulnerability | Vulnerabilidad | A weakness in an asset that an attacker could exploit. |
-| 2 | Asset | Activo | Any system, service, application or device the organisation needs to protect. |
-| 3 | ICT third-party provider | Proveedor TIC | An external company that supplies technology services to a financial entity. |
-| 4 | CVSS (Common Vulnerability Scoring System) | Sistema de puntuación de vulnerabilidades | A standard that rates severity from 0.0 to 10.0 using a vector of metrics. |
-| 5 | CVSS vector | Vector CVSS | A text string such as `CVSS:3.1/AV:N/AC:L/...` that encodes the metrics used for the score. |
-| 6 | Base score | Puntuación base | The score computed only from the intrinsic characteristics of a vulnerability. |
-| 7 | Severity | Severidad | The qualitative band of a score: none, low, medium, high or critical. |
-| 8 | Remediation | Remediación | The work done to fix or mitigate a vulnerability. |
-| 9 | Remediation workflow | Flujo de remediación | The ordered states a vulnerability goes through: open, pending, resolved, closed. |
-| 10 | Audit trail | Rastro de auditoría | A chronological record of who changed what and when. |
-| 11 | REST API | API REST | An HTTP interface where resources are identified by URLs and handled with GET, POST, PATCH... |
-| 12 | Endpoint | Punto de acceso | A URL of the API that performs one operation. |
-| 13 | Authentication | Autenticación | Proving who you are, e.g. with user and password. |
-| 14 | Authorization | Autorización | Deciding what an authenticated user is allowed to do. |
-| 15 | Role-based access control (RBAC) | Control de acceso por roles | Permissions are granted to roles (admin, analyst, viewer), not to individual users. |
-| 16 | JSON Web Token (JWT) | Token web JSON | A signed token the client sends in each request to prove its identity. |
-| 17 | Password hashing | Cifrado hash de contraseñas | One-way transformation (here BCrypt) so real passwords are never stored. |
-| 18 | HTTPS / TLS | HTTPS / TLS | HTTP over an encrypted channel. |
-| 19 | Self-signed certificate | Certificado autofirmado | A certificate signed by its own key, only valid for local development. |
-| 20 | Keystore | Almacén de claves | A file that holds the private key and certificate used by the server. |
-| 21 | Transaction | Transacción | A group of database operations that all succeed or all fail. |
-| 22 | Rollback | Reversión | Undoing every change of a transaction after an error. |
-| 23 | Race condition | Condición de carrera | A bug that appears when two threads or users change the same data at the same time. |
-| 24 | Optimistic locking | Bloqueo optimista | Each record has a version number; a change based on an old version is rejected. |
-| 25 | Conflict (HTTP 409) | Conflicto (HTTP 409) | The status returned when the request clashes with the current state of the resource. |
-| 26 | Thread pool / ExecutorService | Grupo de hilos | Java mechanism that runs tasks in background threads. |
-| 27 | Asynchronous job | Tarea asíncrona | Work that runs in the background while the API answers immediately (HTTP 202). |
-| 28 | Batch import | Importación por lotes | Loading many records from one file in a single operation. |
-| 29 | Schema | Esquema | The structure of the database: tables, columns, keys and constraints. |
-| 30 | Seed data | Datos iniciales | Sample records loaded to start working or testing. |
-| 31 | Foreign key | Clave foránea | A column that points to the primary key of another table. |
-| 32 | Many-to-many relationship | Relación muchos a muchos | Each row on one side can relate to many on the other and vice versa (vulnerabilities and assets). |
-| 33 | Digital operational resilience | Resiliencia operativa digital | The ability to withstand and recover from ICT disruptions; the aim of DORA. |
-| 34 | DORA | DORA (Reglamento UE 2022/2554) | EU regulation on digital operational resilience for the financial sector. |
-| 35 | Wireframe | Boceto de pantalla | A simple drawing of a screen showing layout, without final design. |
-| 36 | Test collection | Colección de pruebas | A set of saved API requests with automatic checks (Postman). |
+Términos que usamos en VulnFollowUp hasta el apartado 12 de la [guía del proyecto](../GUIA_REALIZACION_VULNFOLLOWUP.md).
 
-> TODO (Alex, lleva inglés escrito): revisar las definiciones con tus propias palabras; Adri revisa y Pablo defiende.
+| English term | Traducción | Qué significa en VulnFollowUp |
+| --- | --- | --- |
+| Vulnerability | Vulnerabilidad | Fallo de seguridad que registramos para hacer un seguimiento hasta que se corrige. |
+| Asset | Activo | Sistema que queremos proteger, como un servidor o un servicio web. Una vulnerabilidad puede afectar a varios activos. |
+| Severity | Gravedad | Nivel que indica lo grave que es una vulnerabilidad, por ejemplo, alta o crítica. |
+| CVSS (Common Vulnerability Scoring System) | Sistema común de puntuación de vulnerabilidades | Método que usamos para valorar la gravedad de una vulnerabilidad. En el proyecto usamos la versión 3.1. |
+| Base score | Puntuación base | Número del 0 al 10 que resume la gravedad según las características de la vulnerabilidad. |
+| CVSS vector | Vector CVSS | Cadena de texto que recoge los valores usados para calcular la puntuación. |
+| Remediation | Corrección de una vulnerabilidad | Trabajo que se hace para solucionar el problema de seguridad. |
+| Status | Estado | Indica en qué punto está una vulnerabilidad. Puede estar abierta, pendiente de corrección, resuelta o cerrada. |
+| Assignee | Persona responsable | Persona a cargo de la corrección. |
+| Target date | Fecha objetivo | Fecha prevista para tener lista la corrección. |
+| Evidence | Evidencia | Prueba del trabajo realizado, como una referencia a un cambio en el código. |
+| Audit trail | Historial de cambios | Registro que muestra qué cambió, quién lo cambió y cuándo. |
+| Authentication | Autenticación | Comprobación de la identidad del usuario al iniciar sesión. |
+| Authorization | Autorización | Comprobación de si el usuario tiene permiso para realizar una acción. |
+| Role | Rol | Perfil que determina los permisos de una cuenta. Los nuestros son `ADMIN`, `ANALYST` y `VIEWER`. |
+| Credentials | Credenciales | Datos que se usan para iniciar sesión. En nuestro caso, el nombre de usuario y la contraseña. |
+| Token | Token de acceso | Cadena que devuelve la API al iniciar sesión. Se envía en las peticiones que requieren autenticación. |
+| REST API | API REST | Permite consultar y modificar los datos del proyecto mediante peticiones HTTP. |
+| Endpoint | Ruta de la API | Punto de acceso para una operación concreta. Por ejemplo, `GET /api/vulnerabilities` devuelve la lista de vulnerabilidades. |
+| Filter | Filtro | Condición que sirve para mostrar solo los registros que nos interesan, como los de estado abierto. |
+| Database | Base de datos | Lugar donde guardamos los usuarios, activos, vulnerabilidades y otros datos del proyecto. Usamos PostgreSQL. |
+| Database schema | Esquema de la base de datos | Define qué tablas hay, qué guarda cada una y cómo se relacionan. |
+| Seed data | Datos iniciales de prueba | Cuentas y registros de ejemplo que cargamos para probar el proyecto. |
+| JSON | Formato JSON | Formato de texto que usamos para enviar datos a la API y preparar archivos de importación. |
+| Batch import | Importación por lotes | Carga de varios registros a la vez desde un archivo. |
+| Validation | Validación | Comprobación de que los datos cumplen las reglas antes de guardarlos. Por ejemplo, que la puntuación coincida con el vector CVSS. |
+| Transaction | Transacción | Grupo de operaciones de base de datos que deben guardarse juntas. |
+| Rollback | Reversión de una transacción | Deshace los cambios de una transacción. Si falla la importación, evita que se guarde solo una parte del archivo. |
+| Version number | Número de versión | Número asociado a una vulnerabilidad que nos permite comprobar si ha cambiado desde que la consultamos. |
+| Update conflict | Conflicto de actualización | Ocurre cuando alguien intenta guardar un cambio usando una versión antigua del registro. La API devuelve un error `409`. |
+| Background job | Trabajo en segundo plano | Tarea que sigue en marcha mientras la API atiende otras peticiones, como generar un informe. |
+| External process | Proceso externo | Programa separado que arranca el backend. En nuestro caso, escribe el CSV. |
+| Exit code | Código de salida | Número que devuelve un programa al terminar. El backend lo consulta para saber si el proceso del informe ha fallado. |
+| Timeout | Tiempo de espera máximo | Límite de tiempo que puede tardar una operación antes de que se dé por fallida. |
+| CSV report | Informe en CSV | Archivo de texto con filas y columnas que recoge las vulnerabilidades pendientes y se puede abrir en una hoja de cálculo. |

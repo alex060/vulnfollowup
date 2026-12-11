@@ -29,5 +29,5 @@
 * **Demostración (pendiente de Adri):** hace el recorrido ABIERTA, PENDIENTE, RESUELTA, CERRADA sin ayuda y localiza dónde aparece la evidencia y quién hizo cada cambio.
 * **Pregunta clave:** ¿qué diferencia hay entre comentar «está arreglado» y guardar una transición válida con evidencia y auditoría? Respuesta: el comentario solo es texto; la transición se valida (orden, responsable, evidencia), cambia el estado y deja un evento de auditoría con usuario y fecha en la misma transacción.
 * **Pendiente de la guía (paso 7 de 10.2):** mostrar estado, comentarios e historial en el detalle de web (T13) y móvil (T15). Los endpoints ya existen.
-* **Tiempo real:** Pablo: _[completar con los minutos reales]_ min.
+* **Tiempo real:** Pablo: aprox. 60 min (estimado por Pablo).
 * **Estado y siguiente paso:** Entregada por Pablo, suite ejecutada y en verde (pendiente de la revisión de Alex y la demo de Adri). Se cierra cuando T06 esté terminada.

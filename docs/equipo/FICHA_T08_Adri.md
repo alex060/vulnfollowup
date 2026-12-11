@@ -11,7 +11,7 @@
 * **Comprobación normal y de error:**
   - Normal: importar un lote válido de 20 vulnerabilidades devuelve `201 Created` y guarda los 20 registros completos.
   - Error: si un registro tiene un fallo (ej. severidad incoherente), devuelve `400 Bad Request` indicando el número de registro (`Registro 2: ...`) y no se guarda nada (0 registros en base de datos). Si lo intenta `VIEWER` devuelve `403 Forbidden`.
-* **Aportación de revisión (pendiente de Pablo):** Pablo prueba importar el lote inválido y luego el válido de 20 registros.
+* **Aportación de revisión (Pablo, 11/12/2026):** con el backend arrancado sobre PostgreSQL 18 (HTTPS en `localhost:8443`) y entrando como ANALYST, importé primero `data/vulnerabilities_invalid.json` y después `data/vulnerabilities_seed.json` (19:29), lanzando las peticiones con `curl` desde un script mío. Lote inválido: `HTTP 400` con `Registro 2: La severidad 'BAJA' no corresponde al score 9.8 (debe ser CRITICA)`; después `GET /api/vulnerabilities/VFU-0201` devolvió `404`, así que el primer registro, que era válido, no se guardó (rollback de todo el lote). Lote de 20: `HTTP 201` con `importedCount: 20` y `GET /api/vulnerabilities/VFU-0101` devolvió `200`. No probé el caso de VIEWER (`403`), que cubre `ImportControllerTests`. Captura en `docs/evidencias/PABLO_06_T08_revision.png`.
 * **Evidencia:** Archivos en `data/`, código en `backend/` y ejecución de `./mvnw.cmd test` (28/28 OK).
 * **Demostración (pendiente de Alex):** Alex ejecuta la importación y explica la diferencia entre validar antes y hacer rollback.
 * **Tiempo real:** Adri: 50 min (archivos JSON, servicio transaccional, controlador y pruebas).

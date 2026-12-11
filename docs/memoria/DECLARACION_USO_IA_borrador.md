@@ -15,8 +15,8 @@ La he usado para **orientarme y para entender todo con mayor facilidad**: saber 
 | Parte | Uso de la IA | Qué hizo Pablo |
 | :--- | :--- | :--- |
 | T12 Proveedores (`ProviderController`, `ProviderService`, DTOs, `ProviderControllerTests`, `docs/sge/`) | Borrador del código, de las pruebas y de la regla de riesgo | Ejecuté `ProviderControllerTests` (6 de 6 en verde) y corregí en la ficha que son 6 pruebas y no 5. |
-| T15 Android (login) | Borrador del cliente HTTP y de la pantalla de login | _[CONFIRMAR: qué probaste tú en el emulador, o escribe que no lo has probado]_ |
-| T18 Pruebas (colección Postman y plan P01-P16) | Generación de la colección a partir de los endpoints reales | _[CONFIRMAR: no he ejecutado yo la colección completa; la ejecutó Adri. Añade si ejecutaste algo]_ |
+| T15 Android (login) | Borrador del cliente HTTP y de la pantalla de login | No lo he probado yo en el emulador. |
+| T18 Pruebas (colección Postman y plan P01-P16) | Generación de la colección a partir de los endpoints reales | No he ejecutado yo la colección completa de Postman; la ejecutó Adri. |
 | Memoria (casos de uso y diagramas T03, T06, T09, T12) | Redacción y diagramas Mermaid a partir del código del repositorio | Las evidencias de ejecución de mi parte (capturas, horas y resultados) son de mis ejecuciones. |
 | Revisiones y demos de otras tareas (T05, T07, T08, T10, T11) | Preparación de scripts de `curl`, borrador de la explicación de T07 y ayuda para redactar mis aportaciones en las fichas | Hice yo las ejecuciones y las capturas, tal como se indica más abajo. |
 

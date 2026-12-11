@@ -14,6 +14,10 @@ Desktop.ini
 *.pem
 *.key
 *.pfx
+*.p12
+*.jks
+*.keystore
+certs/
 secrets.json
 
 # IDE and Editor settings

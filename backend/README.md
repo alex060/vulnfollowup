@@ -21,7 +21,7 @@ This module contains the central REST API service for VulnFollowUp.
 ## Instrucciones de arranque local (T02)
 
 1. **Requisitos:** Java 21 LTS o superior y PostgreSQL 16+ en puerto 5432.
-2. **Configuración:** Copiar `src/main/resources/application.properties.example` a `src/main/resources/application.properties` y ajustar credenciales de PostgreSQL si procede.
+2. **Configuración:** Copiar `.env.example` (raíz del repo) a `.env` y rellenar `DB_PASSWORD`, `JWT_SECRET` y `SSL_KEYSTORE_PASSWORD`. Después generar el certificado HTTPS con `scripts/generate-cert.sh` o `scripts/generate-cert.ps1` (ver README principal).
 3. **Compilar y verificar:**
    ```bash
    ./mvnw clean compile
@@ -36,4 +36,4 @@ This module contains the central REST API service for VulnFollowUp.
      ./mvnw spring-boot:run
      ```
 5. **Verificar endpoint de salud:**
-   Abrir en navegador: [http://localhost:8080/api/health](http://localhost:8080/api/health)
+   Abrir en navegador: [https://localhost:8443/api/health](https://localhost:8443/api/health) (certificado autofirmado: el navegador avisará, acéptalo)

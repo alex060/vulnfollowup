@@ -82,10 +82,10 @@ Los estados internos en base de datos se gestionarán mediante un enumerado estr
 
 ## 5. Puerto y Variables de Entorno
 
-* **Puerto API Backend:** `8080` (Base URL: `http://localhost:8080/api`).
+* **Puerto API Backend:** `8443` con HTTPS (Base URL: `https://localhost:8443/api`, certificado autofirmado generado con `keytool`).
 * **Puerto Base de Datos:** `5432` (estándar de PostgreSQL en Docker o servicio local).
 * **Puerto Frontend Vite:** `5173`.
-* **Configuración:** Se incluirá un archivo `backend/src/main/resources/application.properties.example` con variables documentadas para que cada compañero clone y configure su conexión local sin subir credenciales privadas a Git.
+* **Configuración:** El fichero `.env.example` (raíz) documenta las variables (`DB_PASSWORD`, `JWT_SECRET`, `SSL_KEYSTORE_PASSWORD`…); cada compañero lo copia a `.env` (ignorado por git) y `application.properties` solo contiene `${VARIABLES}`, sin credenciales.
 
 ---
 

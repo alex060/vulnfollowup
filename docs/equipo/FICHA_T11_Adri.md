@@ -28,3 +28,15 @@ Para ejecutar el generador hace falta un JDK. Los archivos se guardan por defect
 Si se corta el backend de golpe, un trabajo puede quedar en `PENDING` o `RUNNING`. La cola vive en memoria y se puede pedir otro informe al arrancar.
 
 La implementación y la documentación inicial se prepararon con ayuda de Codex. La explicación y la demo del equipo quedan pendientes.
+
+
+## Demostración de Pablo (11/12/2026, 19:35)
+
+Con el backend arrancado sobre PostgreSQL 18 (HTTPS en `localhost:8443`), ejecuté los pasos 1 a 4 de la demo con un script mío de `curl`. Pasos y resultado:
+
+1. ADMIN lanzó `POST /api/reports`: `HTTP 202` con el trabajo `id: 1` en `PENDING`.
+2. Consulté `GET /api/jobs/1` cada dos segundos: primero `RUNNING` y en el segundo intento `COMPLETED` con 26 filas procesadas.
+3. `GET /api/reports/1/download` como ADMIN: `HTTP 200`. El CSV tiene las columnas `identificador,titulo,activos,proveedor,estado,severidad,puntuacion,responsable,fecha_objetivo` y entre las filas aparece `VFU-0101`, una de las 20 importadas en T08.
+4. Un VIEWER recibió `403` tanto al consultar el trabajo como al descargar el archivo.
+
+No probé el paso 5 (simular un fallo con `APP_REPORTS_JAVA_EXECUTABLE`), así que el estado `FAILED` y el `409` de la descarga no los he comprobado yo. Captura en `docs/evidencias/PABLO_07_T11_demo.png`.

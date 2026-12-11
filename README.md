@@ -150,3 +150,10 @@ The Spanish step-by-step guide explains the requirements, implementation order, 
 - [Shared knowledge checklist](docs/equipo/CONOCIMIENTO.md)
 
 Start by reading sections 1-4 together. Each technical task has a rotating lead, reviewer, and demonstrator. The task board and knowledge checklist start as pending; they describe planned work, not completed implementation.
+
+## 9. UI/UX Design & Prototypes
+
+Wireframes of the main Android screens (login, vulnerability list, filters, detail, status change, providers), their navigation flow and the API endpoint behind each screen: [`docs/ui/README.md`](docs/ui/README.md).
+
+* Figma prototype (public, read-only): _[paste the Figma link here]_
+* Static backup export: [`docs/ui/wireframes_resumen.png`](docs/ui/wireframes_resumen.png)

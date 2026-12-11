@@ -190,3 +190,13 @@ Con la base `vulnfollowup_db` cargada con `schema.sql` y `seed_data.sql` y el ce
 Ejecutado el 11/12/2026 a las 19:29 contra la app anterior, como ANALYST. El lote inválido (`data/vulnerabilities_invalid.json`) devolvió `HTTP 400` con `Registro 2: La severidad 'BAJA' no corresponde al score 9.8 (debe ser CRITICA)` y `VFU-0201`, el primer registro, válido, no quedó guardado (`404`): se deshace todo el lote. El lote de 20 (`data/vulnerabilities_seed.json`) devolvió `HTTP 201` con `importedCount: 20` y `VFU-0101` quedó consultable (`200`).
 
 ![T08: lote inválido con rollback y lote de 20](../evidencias/PABLO_06_T08_revision.png)
+
+### 4.5. T11 (demostración del informe CSV en segundo plano)
+Ejecutada por Pablo el 11/12/2026 a las 19:35 con la app en marcha. El ADMIN pidió un informe (`202`, trabajo 1), el estado pasó de `RUNNING` a `COMPLETED` con 26 filas, el CSV se descargó con `200` y un VIEWER recibió `403` al consultar y al descargar. No se probó el caso de fallo (`FAILED`).
+
+![T11: informe CSV en segundo plano](../evidencias/PABLO_07_T11_demo.png)
+
+### 4.6. T05 (demostración del flujo de activos)
+Ejecutada por Pablo el 11/12/2026 a las 19:37 con la app en marcha. Como ANALYST creó un activo vinculado a HostingSur (`201`), lo vio en la lista de activos, lo desactivó con `PATCH` a `INACTIVO` (`200`, sin borrarlo), comprobó que un duplicado con el mismo nombre y entorno devuelve `409` y que un VIEWER recibe `403` al intentar crear.
+
+![T05: flujo de activos](../evidencias/PABLO_08_T05_demo.png)

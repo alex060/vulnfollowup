@@ -74,6 +74,8 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 - Pruebas ejecutadas por Pablo en su equipo el 11/12/2026 (sobre `0c4ef0c`): la suite completa (`Tests run: 43, Failures: 0, Errors: 0`, 18:41), `ProviderControllerTests` de T12 (6 tests en verde, 18:42) y `ConcurrencyControllerTests` de T10 (2 tests en verde, 18:44). Como revisión de T10 comentó `@Version` temporalmente y las dos pruebas fallaron en el `setUp` (`NULL not allowed for column "version"`), lo que muestra que `@Version` también inicializa la versión; se restauró y volvió a verde. Detalle en `docs/memoria/MEMORIA_PABLO_T03_T06_T09_T12.md` (apartado 4).
 - **App en marcha con PostgreSQL (ejecutado por Pablo, 11/12/2026, 19:26).** Con `vulnfollowup_db` cargada con el esquema y los datos iniciales y el certificado local, el backend arrancó en `https://localhost:8443` y `GET /api/health` respondió `"status":"UP"`. El navegador marca "No es seguro" porque el certificado es autofirmado de desarrollo.
 - **Revisión de T08 por Pablo (11/12/2026, 19:29).** Como ANALYST, importó `data/vulnerabilities_invalid.json`: la API devolvió `400` con `Registro 2: La severidad 'BAJA' no corresponde al score 9.8 (debe ser CRITICA)` y el primer registro del lote, que era válido, no quedó guardado (`VFU-0201` devolvió `404`), es decir, se deshace todo el lote. Después importó `data/vulnerabilities_seed.json`: `201` con `importedCount: 20` y `VFU-0101` consultable (`200`).
+- **Demostración de T11 por Pablo (11/12/2026, 19:35).** Con la app en marcha, el ADMIN pidió un informe CSV (`202`), el trabajo pasó de `RUNNING` a `COMPLETED` con 26 filas, la descarga devolvió `200` y un VIEWER recibió `403` al consultar y al descargar. No se probó el caso de fallo.
+- **Demostración de T05 por Pablo (11/12/2026, 19:37).** Con la app en marcha, un ANALYST creó un activo vinculado a HostingSur (`201`), lo vio en la lista, lo desactivó con `PATCH` a `INACTIVO` (`200`, sin borrarlo), un duplicado con el mismo nombre y entorno devolvió `409` y un VIEWER recibió `403`.
 - Más evidencias reales de PostgreSQL y API en `docs/evidencias/EVIDENCIAS_T03_T09.md`.
 
 ![Suite completa ejecutada por Pablo: 43 tests](../evidencias/PABLO_01_suite_43_tests.png)
@@ -85,6 +87,10 @@ Especificación completa (actores, precondiciones, flujo principal, flujos alter
 ![Health check por HTTPS con PostgreSQL (19:26)](../evidencias/PABLO_05_health_https.png)
 
 ![Revisión de T08: lote inválido con rollback y lote de 20 (19:29)](../evidencias/PABLO_06_T08_revision.png)
+
+![Demostración de T11: informe CSV en segundo plano (19:35)](../evidencias/PABLO_07_T11_demo.png)
+
+![Demostración de T05: flujo de activos (19:37)](../evidencias/PABLO_08_T05_demo.png)
 
 ![Extracto de la salida de Newman de la prueba integrada](../evidencias/NEWMAN_HITO_2026-12-11.png)
 
